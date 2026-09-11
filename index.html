@@ -6,206 +6,133 @@
 <title>Igor Kim — Senior Frontend Engineer</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
+  /* ── tokens ───────────────────────────────────────────────────────────── */
   :root{
-    --bg:#eef1f6; --card:#ffffff; --ink:#1c2230; --soft:#5b6678; --faint:#8b94a6;
-    --line:#e4e8f0; --accent:#4f46e5; --accent-soft:#eef0fe; --chip:#f2f4f9; --chip-ink:#3d4659;
+    --bg:#f4f5f7; --card:#ffffff; --ink:#15181d; --soft:#474e57; --faint:#868e98;
+    --line:#e2e5ea; --rule:#c9cfd7; --accent:#2b4a6f; --accent-soft:#eef1f5;
+    --chip:#f2f4f7; --chip-ink:#3c454f;
   }
   html[data-theme="dark"]{
-    --bg:#0c0f17; --card:#141a26; --ink:#e7ecf5; --soft:#9aa6bb; --faint:#6b7488;
-    --line:#222a3a; --accent:#8b93ff; --accent-soft:#1b2030; --chip:#1a2130; --chip-ink:#c2cbdd;
+    --bg:#0e1116; --card:#151a21; --ink:#e6eaef; --soft:#9aa3ae; --faint:#6b7480;
+    --line:#232a33; --rule:#333c47; --accent:#84a6cd; --accent-soft:#19202a;
+    --chip:#1a2028; --chip-ink:#c3cad3;
   }
+
   *{box-sizing:border-box;margin:0;padding:0}
-  body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased;transition:background .25s,color .25s}
+  body{background:var(--bg);color:var(--ink);
+    font-family:'Inter',-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-size:14px;line-height:1.55;-webkit-font-smoothing:antialiased}
   a{color:var(--accent);text-decoration:none}
   a:hover{text-decoration:underline}
-  .sheet{max-width:920px;margin:26px auto;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 24px 70px rgba(20,28,50,.10)}
 
-  /* header */
-  header{padding:34px 40px 26px;border-bottom:1px solid var(--line);position:relative}
-  .name{font-size:34px;font-weight:800;letter-spacing:-.6px}
-  .role{font-size:16px;color:var(--accent);font-weight:650;margin-top:3px}
-  .meta{margin-top:12px;color:var(--soft);font-size:13.5px;display:flex;flex-wrap:wrap;gap:6px 18px}
+  .sheet{max-width:900px;margin:28px auto;background:var(--card);
+    border:1px solid var(--line);border-radius:3px;overflow:hidden;
+    box-shadow:0 1px 2px rgba(21,24,29,.04),0 12px 32px -18px rgba(21,24,29,.18)}
+
+  /* ── masthead ─────────────────────────────────────────────────────────── */
+  header{position:relative;padding:38px 44px 26px;border-bottom:2px solid var(--ink)}
+  header::before{content:"CURRICULUM VITAE";position:absolute;top:18px;left:44px;
+    font-family:'JetBrains Mono',ui-monospace,monospace;font-size:10px;
+    letter-spacing:.22em;color:var(--faint)}
+  .name{margin-top:16px;font-size:38px;font-weight:650;letter-spacing:-.022em;color:var(--ink)}
+  .role{margin-top:7px;font-size:11.5px;font-weight:600;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--accent)}
+  .meta{margin-top:14px;display:flex;flex-wrap:wrap;gap:5px 20px;
+    font-size:12.5px;color:var(--soft)}
   .meta b{color:var(--ink);font-weight:600}
-  .avail{display:inline-flex;align-items:center;gap:7px;margin-top:14px;font-size:13px;color:var(--soft)}
-  .dot{width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 3px rgba(34,197,94,.16)}
-  .live{display:flex;width:fit-content;align-items:center;gap:8px;margin-top:14px;font-family:'JetBrains Mono',monospace;font-size:12.5px;font-weight:700;color:#fff;background:var(--accent);padding:9px 15px;border-radius:9px;text-decoration:none;transition:transform .16s,filter .16s}
-  .live:hover{filter:brightness(1.08);transform:translateY(-1px);text-decoration:none}
-  .toggle{position:absolute;top:26px;right:30px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:40px;height:40px;border-radius:11px;cursor:pointer;font-size:17px;display:flex;align-items:center;justify-content:center;transition:.2s}
-  .toggle:hover{border-color:var(--accent);color:var(--accent)}
-  #langBtn{right:78px;font-size:12.5px;font-weight:700}
+  .avail{display:flex;align-items:baseline;gap:8px;margin-top:11px;
+    font-size:12.5px;color:var(--soft)}
+  .dot{flex:0 0 auto;width:6px;height:6px;border-radius:50%;background:#3f8f5e;
+    transform:translateY(-2px)}
+  .live{display:inline-flex;align-items:center;gap:8px;margin-top:18px;
+    font-size:12.5px;font-weight:600;letter-spacing:.01em;color:#fff;
+    background:var(--accent);padding:9px 16px;border-radius:3px;
+    text-decoration:none;transition:filter .15s}
+  .live:hover{filter:brightness(1.12);text-decoration:none}
+  html[data-theme="dark"] .live{color:#0e1116}
 
-  /* body grid */
-  .grid{display:grid;grid-template-columns:270px 1fr;gap:0}
-  @media(max-width:760px){.grid{grid-template-columns:1fr}main{order:1}aside{order:2}}
-  aside{padding:28px 26px;border-right:1px solid var(--line);background:linear-gradient(180deg,var(--accent-soft),transparent 240px)}
-  main{padding:28px 34px}
-  @media(max-width:760px){aside{border-right:none;border-top:1px solid var(--line)}}
+  .toggle{position:absolute;top:26px;right:30px;border:1px solid var(--line);
+    background:var(--bg);color:var(--soft);width:36px;height:34px;border-radius:3px;
+    cursor:pointer;font-size:12px;font-weight:600;font-family:'JetBrains Mono',monospace;
+    display:flex;align-items:center;justify-content:center;transition:.15s}
+  .toggle:hover{border-color:var(--rule);color:var(--ink)}
+  #langBtn{right:74px}
 
-  h2{font-size:12px;text-transform:uppercase;letter-spacing:1.4px;color:var(--faint);font-weight:700;margin:0 0 12px}
-  aside section{margin-bottom:24px}
-  .skillgrp{margin-bottom:13px}
-  .skillgrp .t{font-size:12.5px;font-weight:700;color:var(--ink);margin-bottom:6px}
+  /* ── grid ─────────────────────────────────────────────────────────────── */
+  .grid{display:grid;grid-template-columns:256px 1fr}
+  aside{padding:30px 26px 34px;border-right:1px solid var(--line)}
+  main{padding:30px 34px 34px}
+  @media(max-width:780px){
+    .grid{grid-template-columns:1fr}
+    main{order:1}aside{order:2;border-right:none;border-top:1px solid var(--line)}
+    header,aside,main{padding-left:22px;padding-right:22px}
+    header::before{left:22px}
+    .name{font-size:31px}
+  }
+
+  h2{font-size:10.5px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;
+    color:var(--faint);padding-bottom:7px;margin:0 0 14px;border-bottom:1px solid var(--line)}
+  aside section{margin-bottom:26px}
+  aside section:last-child{margin-bottom:0}
+  main section{margin-bottom:30px}
+  main section:last-child{margin-bottom:0}
+
+  /* ── sidebar ──────────────────────────────────────────────────────────── */
+  .skillgrp{margin-bottom:15px}
+  .skillgrp:last-child{margin-bottom:0}
+  .skillgrp .t{font-size:10.5px;font-weight:600;letter-spacing:.07em;
+    text-transform:uppercase;color:var(--soft);margin-bottom:7px}
   .chips{display:flex;flex-wrap:wrap;gap:5px}
-  .chip{background:var(--chip);color:var(--chip-ink);border:1px solid var(--line);border-radius:6px;padding:3px 8px;font-size:11.5px;line-height:1.5}
-  .contact a, .contact span{display:block;font-size:13px;color:var(--soft);margin-bottom:7px;word-break:break-word}
-  .contact b{color:var(--ink)}
+  .chip{background:var(--chip);color:var(--chip-ink);border:1px solid var(--line);
+    border-radius:3px;padding:3px 8px;font-size:11px;line-height:1.6;white-space:nowrap}
+  .contact a,.contact span{display:block;font-size:12.5px;color:var(--soft);
+    margin-bottom:7px;word-break:break-word}
+  .contact a:last-child,.contact span:last-child{margin-bottom:0}
+  .contact b{color:var(--ink);font-weight:600}
 
-  /* main */
-  main section{margin-bottom:26px}
-  .summary{font-size:14.5px;color:var(--soft)}
-  .summary p{margin-bottom:9px}
+  /* ── main ─────────────────────────────────────────────────────────────── */
+  .summary{font-size:13.5px;color:var(--soft)}
+  .summary p{margin-bottom:10px}
+  .summary p:last-child{margin-bottom:0}
   .summary b{color:var(--ink);font-weight:600}
 
-  .job{padding-bottom:18px;margin-bottom:18px;border-bottom:1px dashed var(--line)}
+  .job{padding:0 0 17px;margin-bottom:17px;border-bottom:1px solid var(--line)}
   .job:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0}
-  .job-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
-  .job-title{font-size:16px;font-weight:750}
+  .job-h{display:flex;justify-content:space-between;align-items:baseline;
+    gap:14px;flex-wrap:wrap}
+  .job-title{font-size:15px;font-weight:600;color:var(--ink)}
   .job-title .co{color:var(--accent)}
-  .job-when{font-size:12.5px;color:var(--faint);font-variant-numeric:tabular-nums;white-space:nowrap}
-  .job-sub{font-size:12.5px;color:var(--soft);margin:3px 0 9px}
+  .job-when{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;
+    color:var(--faint);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .job-sub{font-size:12px;color:var(--soft);margin:4px 0 8px}
   .stackline{font-size:11.5px;color:var(--faint);margin-bottom:9px}
-  .stackline b{color:var(--soft)}
-  ul.b{list-style:none;display:flex;flex-direction:column;gap:5px}
-  ul.b li{position:relative;padding-left:16px;font-size:13px;color:var(--soft)}
-  ul.b li::before{content:"";position:absolute;left:2px;top:8px;width:5px;height:5px;border-radius:50%;background:var(--accent);opacity:.7}
+  .stackline b{color:var(--soft);font-weight:600}
+  ul.b{list-style:none;display:flex;flex-direction:column;gap:6px}
+  ul.b li{position:relative;padding-left:15px;font-size:13px;color:var(--soft)}
+  ul.b li::before{content:"";position:absolute;left:0;top:9px;width:6px;height:1px;
+    background:var(--rule)}
 
   .niche{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-  @media(max-width:620px){.niche{grid-template-columns:1fr}}
-  .ncard{border:1px solid var(--line);border-radius:11px;padding:13px 14px;background:var(--bg)}
-  .ncard .nt{font-weight:700;font-size:13.5px;margin-bottom:4px}
+  @media(max-width:640px){.niche{grid-template-columns:1fr}}
+  .ncard{border:1px solid var(--line);border-radius:3px;padding:14px 15px;background:var(--bg)}
+  .ncard .nt{font-weight:600;font-size:13px;margin-bottom:5px;color:var(--ink)}
   .ncard p{font-size:12.5px;color:var(--soft)}
 
-  footer{padding:18px 34px 26px;border-top:1px solid var(--line);color:var(--faint);font-size:12px;text-align:center}
+  footer{padding:16px 34px 22px;border-top:1px solid var(--line);
+    color:var(--faint);font-size:11.5px;text-align:center}
 
+  /* ── print ────────────────────────────────────────────────────────────── */
   @media print{
+    :root,html[data-theme="dark"]{--bg:#fff;--card:#fff;--ink:#000;--soft:#222;
+      --faint:#555;--line:#ccc;--rule:#999;--accent:#1a3a5c;--chip:#fff;--chip-ink:#222}
     body{background:#fff}
-    html[data-theme="dark"]{--bg:#fff;--card:#fff;--ink:#000;--soft:#222;--line:#ccc}
     .sheet{box-shadow:none;border:none;margin:0;max-width:none}
     .toggle{display:none}
-    aside{background:none}
+    .job{break-inside:avoid}
   }
-
-  /* ── modern polish (визуальный пасс) ───────────────────────────────── */
-  @keyframes riseIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-  @media (prefers-reduced-motion:no-preference){
-    .sheet{animation:riseIn .55s cubic-bezier(.2,.7,.2,1) both}
-    main > section{animation:riseIn .5s cubic-bezier(.2,.7,.2,1) both}
-    main > section:nth-of-type(2){animation-delay:.06s}
-    main > section:nth-of-type(3){animation-delay:.12s}
-  }
-  .name{background:linear-gradient(92deg,var(--ink),var(--accent));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-  header{background:radial-gradient(120% 150% at 100% -10%,var(--accent-soft),transparent 52%)}
-  h2{position:relative;padding-bottom:7px}
-  h2::after{content:"";position:absolute;left:0;bottom:0;width:22px;height:2px;border-radius:2px;background:var(--accent);opacity:.55}
-  .ncard{transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
-  .ncard:hover{transform:translateY(-2px);border-color:var(--accent);box-shadow:0 10px 26px rgba(79,70,229,.13)}
-  .chip{transition:border-color .15s ease,color .15s ease,transform .15s ease}
-  .chip:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-1px)}
-  .job{transition:background .2s ease;border-radius:10px}
-  .job:hover{background:var(--accent-soft)}
-  .toggle{backdrop-filter:blur(6px);transition:.2s,transform .12s ease}
-  .toggle:active{transform:scale(.92)}
-  .avail .dot{animation:pulse 2.4s ease-in-out infinite}
-  @keyframes pulse{0%,100%{box-shadow:0 0 0 3px rgba(34,197,94,.16)}50%{box-shadow:0 0 0 6px rgba(34,197,94,.05)}}
-  @media print{
-    .name{-webkit-text-fill-color:initial;background:none;color:#000}
-    header,.job:hover{background:none}
-    .sheet,main > section{animation:none}
-    .avail .dot{animation:none}
-  }
-
-  /* ── identity pass: type as engineer signal + live-signal signature ──────── */
-  :root{ --accent:#6d5cff; --accent2:#19cfc4; --accent-soft:#efedff }
-  html[data-theme="dark"]{ --accent:#9a8cff; --accent2:#2fe2d4; --accent-soft:#171c2e }
-  body{font-family:'Inter',-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
-  .name{font-family:'Space Grotesk',sans-serif;font-weight:700;letter-spacing:-1px;
-        background:linear-gradient(96deg,var(--ink) 26%,var(--accent) 64%,var(--accent2));
-        -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-  .role{font-family:'Space Grotesk',sans-serif;font-weight:600}
-  h2{font-family:'JetBrains Mono','SFMono-Regular',monospace;letter-spacing:.4px}
-  .job-when,.stackline,.chip,.skillgrp .t{font-family:'JetBrains Mono','SFMono-Regular',monospace}
-  .chip{font-size:11px;letter-spacing:.2px}
-  .toggle{font-family:'JetBrains Mono',monospace}
-  /* signature: a live "signal" line flowing under the header — the real-time world Igor builds in */
-  header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;
-    background:linear-gradient(90deg,transparent,var(--accent) 32%,var(--accent2) 56%,transparent);
-    background-size:240% 100%}
-  @media (prefers-reduced-motion:no-preference){
-    header::after{animation:signalflow 3.4s linear infinite}
-  }
-  @keyframes signalflow{0%{background-position:150% 0}100%{background-position:-150% 0}}
-  @media print{ header::after{display:none} }
-
-  /* ══ Direction A — "system readout" (sibling of projects.heiks.uk) ══════════
-     Repalette to the dawn/sunrise system, turn section heads into monospace
-     instrument labels, give experience a date-rail. Structure & content kept. */
-  :root{
-    --bg:#e9edf3; --card:#ffffff; --ink:#16233c; --soft:#586780; --faint:#93a1b8;
-    --line:#d8dfe9; --accent:#ff5a2c; --accent2:#ff5a2c; --accent-soft:#ffe7df;
-    --chip:#f1f4f8; --chip-ink:#3a4a63;
-  }
-  html[data-theme="dark"]{
-    --bg:#0c1018; --card:#121a26; --ink:#e9eff7; --soft:#9aa7bb; --faint:#65728a;
-    --line:#1d2735; --accent:#ff6a3d; --accent2:#ff6a3d; --accent-soft:#2a1712;
-    --chip:#16202e; --chip-ink:#c2cbdd;
-  }
-  body{background:var(--bg)}
-  .sheet{border-radius:6px;box-shadow:0 30px 60px -34px rgba(22,35,60,.34)}
-  a{color:var(--accent)}
-
-  /* masthead */
-  header{background:none;padding:36px 40px 22px}
-  header::after{background:var(--ink);height:2px;animation:none;opacity:1}
-  header::before{content:"// CURRICULUM_VITAE";position:absolute;top:16px;left:40px;
-    font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:1.5px;color:var(--faint)}
-  .name{font-family:'Space Grotesk',sans-serif;font-weight:700;letter-spacing:-1.4px;
-    font-size:44px;background:none;-webkit-text-fill-color:initial;color:var(--ink);margin-top:14px}
-  .role{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:12.5px;
-    letter-spacing:1.2px;text-transform:uppercase;color:var(--accent);margin-top:8px}
-  .meta{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--soft);margin-top:12px;gap:5px 16px}
-  .avail{font-family:'JetBrains Mono',monospace;font-size:12px}
-  .live{background:var(--accent);border-radius:5px}
-
-  /* instrument-panel section labels */
-  h2{font-family:'JetBrains Mono',monospace;font-size:11.5px;letter-spacing:1.4px;
-    text-transform:uppercase;color:var(--soft);font-weight:700;padding:0 0 8px;
-    border-bottom:1px solid var(--line);display:block;margin-bottom:14px}
-  h2::after{display:none}
-  h2::before{content:"▸ ";color:var(--accent)}
-
-  /* spec column */
-  aside{background:none;border-right:1px solid var(--line)}
-  .contact a, .contact span{font-family:'JetBrains Mono',monospace;font-size:12px}
-
-  /* square instrument tags */
-  .chips{gap:7px}
-  .chip{border-radius:4px;background:var(--chip);border:1px solid var(--line);
-    color:var(--chip-ink);font-size:11px;letter-spacing:.3px;padding:6px 11px;line-height:1.5}
-  .chip:hover{border-color:var(--accent);color:var(--accent);transform:none;background:var(--accent-soft)}
-  .skillgrp .t{font-size:11px;letter-spacing:.5px;text-transform:uppercase;color:var(--ink)}
-
-  /* experience as a date-rail readout */
-  .summary b, .stackline b, .job-title{color:var(--ink)}
-  .job{border-bottom:1px solid var(--line);border-radius:0;padding:16px 0}
-  .job:hover{background:none}
-  .job-h{align-items:baseline}
-  .job-title{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:16px}
-  .job-title .co{color:var(--accent)}
-  .job-when{color:var(--accent);font-size:11.5px;letter-spacing:.3px}
-  .job-sub{font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--soft)}
-  .stackline{font-family:'JetBrains Mono',monospace;font-size:11px}
-  ul.b li::before{border-radius:1px;background:var(--accent);opacity:.85;width:5px;height:5px;top:8px}
-  .ncard{border-radius:4px}
-  .ncard:hover{border-color:var(--accent);box-shadow:none;transform:none}
-
-  @media print{
-    .name{color:#000;-webkit-text-fill-color:#000}
-    header::before{color:#555}
-    h2::before{color:#000}
-  }
-</style>
+  </style>
 </head>
 <body>
 <div class="sheet">
@@ -215,11 +142,11 @@
     <div class="name">Igor Kim</div>
     <div class="role" data-ru="Senior Frontend-разработчик · React / TypeScript">Senior Frontend Engineer · React / TypeScript</div>
     <div class="meta">
-      <span data-ru="<b>7+ лет</b> · frontend и full-stack"><b>7+ years</b> · frontend &amp; full-stack</span>
+      <span data-ru="<b>8 лет</b> · real-time интерфейсы"><b>8 years</b> · frontend, real-time interfaces</span>
       <span data-ru="📍 Бишкек, Кыргызстан · UTC+6">📍 Bishkek, Kyrgyzstan · UTC+6</span>
       <span data-ru="🌐 Удалённо">🌐 Remote</span>
     </div>
-    <div class="avail"><span class="dot"></span> <span data-ru="Готов приступить · удалённо, full-time / контракт">Available now · remote, full-time / contract</span></div>
+    <div class="avail"><span class="dot"></span> <span data-ru="Рассматриваю предложения · удалённо, full-time / контракт · гражданство КР (ЕАЭС) — патент и разрешение на работу в РФ не нужны">Open to offers · remote, full-time / contract · Kyrgyzstan (EAEU) — no work permit required in Russia</span></div>
     <a class="live" href="https://demo.heiks.uk" target="_blank" rel="noopener" data-ru="▸ Живой проект — открыть демо">▸ See the live project — open the demo</a>
   </header>
 
@@ -285,32 +212,18 @@
     <main>
       <section class="summary">
         <h2 data-ru="О себе">Summary</h2>
-        <p data-ru="Senior Frontend-разработчик, <b>7+ лет</b> вывожу в продакшн веб- и десктоп-приложения. Глубоко в <b>чатах реального времени под нагрузкой</b> (Matrix SDK, виртуализация тредов на 10k+ сообщений), <b>FinTech / биржевых интерфейсах</b>, десктоп-клиентах на <b>Electron</b> и инструментах, вызываемых AI-агентами; над этим работаю в последнее время.">Senior Frontend Engineer with <b>7+ years</b> shipping production web and desktop apps. Deep in <b>real-time chat at scale</b> (Matrix SDK, 10k+ virtualized message threads), <b>FinTech / exchange UIs</b>, <b>Electron</b> desktop clients, and, lately, AI-agent-callable tooling of my own.</p>
-        <p data-ru="Бо́льшая часть опыта — чаты и финансы: протокол Matrix с нуля в Pocketnet, десктоп-клиент уровня Zoom в Alandarev, биржевые платформы в Амстердаме. В большинстве проектов — единственный фронтенд-разработчик или лид по чату; уверенно веду клиентскую часть от и до.">Most of my work has been chat and finance: Matrix protocol from scratch at Pocketnet, a Zoom-class desktop client at Alandarev, exchange platforms in Amsterdam. On most of them I was the sole frontend or the chat lead. I work best owning the client side end to end.</p>
-        <p data-ru="Сейчас веду <b>Heiks</b> — личный продакшн-дашборд на React 19 / Vite / FastAPI: 46 подключаемых приложений, встроенный MCP-сервер на 32 инструмента (AI-агент работает с теми же интерфейсами, что и человек) и многопровайдерная LLM-цепочка с graceful-деградацией. 998 бэкенд-тестов, 80 проверок Playwright e2e, CI. Публичное демо: <a href='https://demo.heiks.uk' target='_blank' rel='noopener'>demo.heiks.uk</a>.">Currently running <b>Heiks</b>, a personal production dashboard on React 19 / Vite / FastAPI: 46 pluggable apps, a built-in MCP server with 32 tools (an AI agent acts on the same surfaces a human does) and a multi-provider LLM fallback chain with graceful degradation. 998 backend tests, an 80-check Playwright e2e suite, CI. Public demo: <a href='https://demo.heiks.uk' target='_blank' rel='noopener'>demo.heiks.uk</a>.</p>
+        <p data-ru="Senior Frontend-разработчик, <b>8 лет</b> вывожу в продакшн веб- и десктоп-приложения. Глубоко в <b>чатах реального времени под нагрузкой</b> (Matrix SDK, виртуализация тредов на 10k+ сообщений), <b>FinTech / биржевых интерфейсах</b>, десктоп-клиентах на <b>Electron</b> и инструментах, вызываемых AI-агентами; над этим работаю в последнее время.">Senior Frontend Engineer with <b>8 years</b> shipping production web and desktop apps. Deep in <b>real-time chat at scale</b> (Matrix SDK, 10k+ virtualized message threads), <b>FinTech / exchange UIs</b>, <b>Electron</b> desktop clients, and, lately, AI-agent-callable tooling of my own.</p>
+        <p data-ru="Последние четыре с половиной года веду модуль чата в корпоративном клиенте для коммуникаций с видеозвонками (заказчик и продукт под NDA). До этого — протокол Matrix с нуля в Bastyon, биржевые платформы в Амстердаме. В большинстве проектов — единственный фронтенд-разработчик или лид по чату; уверенно веду клиентскую часть от и до.">For the last four and a half years I have owned the chat module of a corporate communications client with video calling (client and product under NDA). Before that: Matrix protocol from scratch at Bastyon, exchange platforms in Amsterdam. On most of them I was the sole frontend or the chat lead. I work best owning the client side end to end.</p>
+        <p data-ru="Параллельно с работой веду <b>Heiks</b> — личный продакшн-дашборд на React 19 / Vite / FastAPI: 46 подключаемых приложений, встроенный MCP-сервер на 32 инструмента (AI-агент работает с теми же интерфейсами, что и человек) и многопровайдерная LLM-цепочка с graceful-деградацией. 1000+ бэкенд-тестов, 80 проверок Playwright e2e, CI. Публичное демо: <a href='https://demo.heiks.uk' target='_blank' rel='noopener'>demo.heiks.uk</a>.">Alongside work I run <b>Heiks</b>, a personal production dashboard on React 19 / Vite / FastAPI: 46 pluggable apps, a built-in MCP server with 32 tools (an AI agent acts on the same surfaces a human does) and a multi-provider LLM fallback chain with graceful degradation. 1000+ backend tests, an 80-check Playwright e2e suite, CI. Public demo: <a href='https://demo.heiks.uk' target='_blank' rel='noopener'>demo.heiks.uk</a>.</p>
       </section>
 
       <section>
         <h2 data-ru="Опыт">Experience</h2>
 
         <div class="job">
-          <div class="job-h"><div class="job-title"><span data-ru="Основатель и ведущий инженер">Founder &amp; Lead Engineer</span> — <span class="co">Heiks</span></div><div class="job-when">2024 — present</div></div>
-          <div class="job-sub" data-ru="Личный продакшн-дашборд с AI-слоем · собственный проект · демо: <a href='https://demo.heiks.uk' target='_blank' rel='noopener'>demo.heiks.uk</a>">Personal production AI dashboard · self-directed · public demo: <a href='https://demo.heiks.uk' target='_blank' rel='noopener'>demo.heiks.uk</a></div>
-          <div class="stackline"><span data-ru="<b>Стек:</b>"><b>Stack:</b></span> React 19, TypeScript, Vite, TanStack Query, Framer Motion, FastAPI, Pydantic, Playwright, Cloudflare Tunnel</div>
-          <ul class="b">
-            <li data-ru="Архитектура подключаемых приложений, 46 штук: каждая фича — самодостаточный контейнер, объявляющий UI, REST API и MCP-инструменты; добавить фичу — положить папку, ядро не правится.">Pluggable apps architecture, 46 apps: each feature is a self-contained container that declares its UI, REST API and MCP-callable tools. Adding a feature is dropping a folder; no core wiring.</li>
-            <li data-ru="Встроенный MCP-сервер: 32 инструмента из 15 приложений через один JSON-RPC 2.0 эндпоинт; Claude Desktop и Cursor читают и пишут реальные данные дашборда.">Built-in MCP server: 32 tools across 15 apps over one JSON-RPC 2.0 endpoint; Claude Desktop and Cursor read and write real dashboard data.</li>
-            <li data-ru="LLM-слой надёжности: упорядоченная цепочка фолбэков (Claude CLI → GLM → локальная Ollama) с graceful-деградацией и изоляцией контекста подпроцессов; скоринг вакансий и новостей по контракту на структурированный JSON.">LLM reliability layer: an ordered fallback chain (Claude CLI → GLM → local Ollama) with graceful degradation and subprocess context isolation; jobs and news scored against a structured-JSON contract.</li>
-            <li data-ru="Fail-closed авторизация: единый middleware закрывает каждый /api/*-роут по verified-идентичности Cloudflare Access; отдельный read-only демо-хост с изоляцией данных и per-IP rate-limit.">Fail-closed authorization: a single middleware gates every /api/* route off a Cloudflare Access-verified identity; a separate read-only demo host with data isolation and per-IP rate limiting.</li>
-            <li data-ru="VAPID Web Push + service worker с офлайн-кэшем; нашёл и починил в проде расхождение PEM-vs-DER в pywebpush.">VAPID Web Push + service worker with offline cache; diagnosed &amp; fixed a pywebpush PEM-vs-DER mismatch in production.</li>
-            <li data-ru="998 бэкенд-тестов за ~20 секунд, 47 Vitest, 80 проверок Playwright e2e, CI с линтом и сборкой; ленивые чанки срезали начальный бандл на ~30%.">998 backend tests in ~20s, 47 Vitest unit tests, an 80-check Playwright e2e smoke, CI with lint and build; lazy chunks cut initial bundle ~30%.</li>
-          </ul>
-        </div>
-
-        <div class="job">
-          <div class="job-h"><div class="job-title"><span data-ru="Senior Frontend-разработчик">Senior Frontend Engineer</span> — <span class="co">Alandarev</span></div><div class="job-when">2022 — 2023</div></div>
-          <div class="job-sub" data-ru="Корпоративный комм-клиент уровня Zoom · удалённо">Zoom-class corporate comms client · Remote</div>
-          <div class="stackline"><span data-ru="<b>Стек:</b>"><b>Stack:</b></span> React, Redux Toolkit, Electron, Jest, MongoDB, virtualized lists</div>
+          <div class="job-h"><div class="job-title"><span data-ru="Senior Frontend-разработчик">Senior Frontend Engineer</span> — <span class="co">Redux Externals</span></div><div class="job-when" data-ru="2022 — н. в.">2022 — present</div></div>
+          <div class="job-sub" data-ru="Корпоративный клиент для коммуникаций с видеозвонками · удалённо · заказчик и продукт под NDA">Corporate communications client with video calling · Remote · client and product under NDA</div>
+          <div class="stackline"><span data-ru="<b>Стек:</b>"><b>Stack:</b></span> React, Redux Toolkit, TypeScript, Electron, Jest, MongoDB, virtualized lists</div>
           <ul class="b">
             <li data-ru="Вёл модуль чата; виртуализированные списки держат 10k+ сообщений в треде с мгновенным скроллом вниз и без лагов на слабых машинах.">Owned the chat module; virtualized lists handle 10k+ messages/thread with instant scroll-to-bottom and no jank on low-end machines.</li>
             <li data-ru="Отдельные окна чата через Electron IPC — тред в своём окне, перетаскивание между мониторами, синхронизация состояния между окнами.">Detached chat windows over Electron IPC: open a thread in its own window, drag it across monitors, and state stays synced across them.</li>
@@ -330,8 +243,8 @@
         </div>
 
         <div class="job">
-          <div class="job-h"><div class="job-title"><span data-ru="Frontend-разработчик, лид по чату">Frontend Developer, Chat Lead</span> — <span class="co">Pocketnet</span></div><div class="job-when">2020 — 2021</div></div>
-          <div class="job-sub" data-ru="Чат-продукт на протоколе Matrix · удалённо · pocketnet.app">Matrix-protocol chat product · Remote · live at pocketnet.app</div>
+          <div class="job-h"><div class="job-title"><span data-ru="Frontend-разработчик, лид по чату">Frontend Developer, Chat Lead</span> — <span class="co">Bastyon</span></div><div class="job-when">2020 — 2021</div></div>
+          <div class="job-sub" data-ru="Чат-продукт на протоколе Matrix (ранее Pocketnet) · удалённо · pocketnet.app">Matrix-protocol chat product (formerly Pocketnet) · Remote · live at pocketnet.app</div>
           <div class="stackline"><span data-ru="<b>Стек:</b>"><b>Stack:</b></span> Vue.js, Matrix JS SDK, Synapse, Olm/Megolm E2E, Docker</div>
           <ul class="b">
             <li data-ru="Построил весь чат-продукт на Matrix с нуля — полгода в одиночку, затем вёл команду из двух инженеров.">Built the entire chat product on Matrix from zero. Solo for 6 months, then led a two-engineer team.</li>
@@ -375,6 +288,24 @@
       </section>
 
       <section>
+        <h2 data-ru="Личный проект">Personal project</h2>
+
+<div class="job">
+          <div class="job-h"><div class="job-title"><span data-ru="Единственный инженер">Solo engineer</span> — <span class="co">Heiks</span></div><div class="job-when">2024 — present</div></div>
+          <div class="job-sub" data-ru="Личный проект · первая full-stack система, собранная с нуля · демо: <a href='https://demo.heiks.uk' target='_blank' rel='noopener'>demo.heiks.uk</a>">Personal project · my first full-stack system built from scratch · public demo: <a href='https://demo.heiks.uk' target='_blank' rel='noopener'>demo.heiks.uk</a></div>
+          <div class="stackline"><span data-ru="<b>Стек:</b>"><b>Stack:</b></span> React 19, TypeScript, Vite, TanStack Query, Framer Motion, FastAPI, Pydantic, Playwright, Cloudflare Tunnel</div>
+          <ul class="b">
+            <li data-ru="Архитектура подключаемых приложений, 46 штук: каждая фича — самодостаточный контейнер, объявляющий UI, REST API и MCP-инструменты; добавить фичу — положить папку, ядро не правится.">Pluggable apps architecture, 46 apps: each feature is a self-contained container that declares its UI, REST API and MCP-callable tools. Adding a feature is dropping a folder; no core wiring.</li>
+            <li data-ru="Встроенный MCP-сервер: 32 инструмента из 15 приложений через один JSON-RPC 2.0 эндпоинт; Claude Desktop и Cursor читают и пишут реальные данные дашборда.">Built-in MCP server: 32 tools across 15 apps over one JSON-RPC 2.0 endpoint; Claude Desktop and Cursor read and write real dashboard data.</li>
+            <li data-ru="LLM-слой надёжности: упорядоченная цепочка фолбэков (Claude CLI → GLM → локальная Ollama) с graceful-деградацией и изоляцией контекста подпроцессов; скоринг вакансий и новостей по контракту на структурированный JSON.">LLM reliability layer: an ordered fallback chain (Claude CLI → GLM → local Ollama) with graceful degradation and subprocess context isolation; jobs and news scored against a structured-JSON contract.</li>
+            <li data-ru="Fail-closed авторизация: единый middleware закрывает каждый /api/*-роут по verified-идентичности Cloudflare Access; отдельный read-only демо-хост с изоляцией данных и per-IP rate-limit.">Fail-closed authorization: a single middleware gates every /api/* route off a Cloudflare Access-verified identity; a separate read-only demo host with data isolation and per-IP rate limiting.</li>
+            <li data-ru="VAPID Web Push + service worker с офлайн-кэшем; нашёл и починил в проде расхождение PEM-vs-DER в pywebpush.">VAPID Web Push + service worker with offline cache; diagnosed &amp; fixed a pywebpush PEM-vs-DER mismatch in production.</li>
+            <li data-ru="1000+ бэкенд-тестов за ~20 секунд, 47 Vitest, 80 проверок Playwright e2e, CI с линтом и сборкой; ленивые чанки срезали начальный бандл на ~30%.">1000+ backend tests in ~20s, 47 Vitest unit tests, an 80-check Playwright e2e smoke, CI with lint and build; lazy chunks cut initial bundle ~30%.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section>
         <h2 data-ru="Ключевые направления">Focus areas</h2>
         <div class="niche">
           <div class="ncard"><div class="nt" data-ru="Чаты реального времени под нагрузкой">Real-time chat at scale</div><p data-ru="Matrix JS SDK, Olm/Megolm E2E, виртуализация тредов на 10k+ сообщений, батчинг отметок о прочтении, пайплайны вложений из буфера.">Matrix JS SDK, Olm/Megolm E2E, virtualized 10k+ message threads, batched read-receipts, clipboard attachment pipelines.</p></div>
@@ -386,7 +317,7 @@
     </main>
   </div>
 
-  <footer data-ru="Igor Kim · Senior Frontend-разработчик · homeronkis@gmail.com · Готов приступить · удалённо, UTC+6">Igor Kim · Senior Frontend Engineer · homeronkis@gmail.com · Available now · remote, UTC+6</footer>
+  <footer data-ru="Игорь Ким · Senior Frontend-разработчик · homeronkis@gmail.com · рассматриваю предложения · удалённо, UTC+6 (MSK+3)">Igor Kim · Senior Frontend Engineer · homeronkis@gmail.com · open to offers · remote, UTC+6 (MSK+3)</footer>
 </div>
 
 <script>
