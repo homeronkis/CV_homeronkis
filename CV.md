@@ -29,8 +29,8 @@ owns the client side end to end.
 Alongside work I run Heiks, a personal production dashboard on React 19 / Vite / FastAPI —
 my first full-stack system built from scratch: 46 pluggable apps, a built-in MCP server with
 32 tools an AI agent drives the same way a person does, and a multi-provider LLM fallback
-chain. 1000+ backend tests, an 80-check Playwright e2e suite, CI.
-Public read-only demo: https://demo.heiks.uk
+chain. 1000+ backend tests, an 81-check Playwright e2e suite, CI.
+Public demo (EN/RU): https://demo.heiks.uk
 
 ---
 
@@ -152,10 +152,10 @@ My first full-stack system built from scratch — backend, frontend and infrastr
 - Pluggable apps architecture, 46 apps at last count: each feature is a self-contained `apps/{slug}/` container whose manifest.json declares three surfaces (UI, REST API, MCP-callable tools), its data scope, and a whitelist of permissions. Adding a feature is dropping a folder; no core wiring.
 - Built-in MCP server: 32 tools across 15 apps served from one JSON-RPC 2.0 endpoint. Claude Desktop or Cursor read and write real dashboard data; the endpoint is owner-gated.
 - Multi-provider LLM reliability layer: an ordered fallback chain (Claude CLI, then GLM via z.ai, then local Ollama) with graceful degradation, plus subprocess context isolation so coding-session instructions can never bleed into app generations. Jobs/news scoring runs a regex pre-filter, then an LLM ranks candidates against a structured-JSON contract.
-- Fail-closed authorization: a single middleware gates every `/api/*` route off a Cloudflare Access-verified identity, so a new route cannot accidentally ship public. A separate read-only demo host pins a non-owner viewer, curates an app allowlist, forces free LLM backends and rate-limits per IP.
+- Fail-closed authorization: a single middleware gates every `/api/*` route off a Cloudflare Access-verified identity, so a new route cannot accidentally ship public. A separate demo host curates an app allowlist, opens only an explicit list of AI generations (no deletes or resets), gives each visitor a copy-on-write data bucket, forces free LLM backends and rate-limits per IP.
 - VAPID Web Push + service worker with offline cache and background pipeline-completion notifier. Diagnosed and shipped a fix for a pywebpush 2.x ↔ py_vapid PEM-vs-DER mismatch in production.
 - Cloudflare Tunnel + Cloudflare Access (Google OAuth) for zero-port-forward delivery on a residential connection.
-- Test discipline: 1000+ backend tests running in ~20s, Vitest unit tests, an 80-check Playwright e2e smoke, CI with lint + typecheck + build + tests. Every bugfix lands test-first. Lazy chunks for non-landing pages cut initial bundle ~30%.
+- Test discipline: 1000+ backend tests running in ~15s, 63 Vitest unit tests, an 81-check Playwright e2e smoke, CI with lint + typecheck + build + tests. Every bugfix lands test-first. Lazy chunks for non-landing pages cut initial bundle ~30%.
 
 ---
 
