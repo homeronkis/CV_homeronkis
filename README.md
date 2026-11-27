@@ -15,7 +15,7 @@ Static HTML + Less (compiled in browser via less.js CDN) + Inter / JetBrains Mon
 - Hero with skim summary
 - About (3 paragraphs)
 - What I do best — five signature niches
-- Experience — 7 entries from 2018 to present
+- Experience — two detailed roles plus an earlier-experience block, 2018 to present
 - Stack — 8 grouped pill columns
 - Contact
 

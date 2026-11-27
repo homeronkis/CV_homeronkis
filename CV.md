@@ -83,17 +83,6 @@ and web versions. Client and product are under NDA.
 - Write and maintain tests within a regression suite of about 4,000 Jest tests; validate changes across Chromium, Firefox, Electron and iOS with Playwright and on real devices.
 - Assessed 129 open frontend issues for release readiness, identified the production blockers and set the fix order.
 
-### NEO DOC — Jul 2021 to Oct 2021 · 4 m
-
-**Frontend Engineer · Tech Lead, MVP · Bishkek.**
-
-**Stack:** Vue.js.
-
-- Took the MVP from spec to release as the sole frontend.
-- Calendar / booking UI: date picker, slot availability, validations.
-- Order forms with conditional flows and server-side validation feedback.
-- Live: https://dev.neodoc.io/
-
 ### Bastyon (formerly Pocketnet) — Sep 2020 to Nov 2021 · 1 y 3 m
 
 **Frontend Engineer, chat lead · Remote.**
@@ -108,38 +97,12 @@ and web versions. Client and product are under NDA.
 - Single codebase serves desktop, tablet, mobile.
 - Live: https://pocketnet.app/index
 
-### AZARA — Jul 2020 to Apr 2021 · 9 m
+### Earlier experience — 2018 to 2021
 
-**Frontend Engineer · Amsterdam · Remote.**
-
-**Stack:** Vue.js, Nuxt, SCSS, WebSockets.
-
-- Crypto exchange front-end with a real-time order book over WebSocket: order forms, order history with multi-axis filters, exchange-history accordions, and live price ticks.
-- Owned the client side end to end across three surfaces: public landing, transactional demo, and internal admin UI.
-
-### BoxExchanger — Mar 2019 to Aug 2020 · 1 y 5 m
-
-**Frontend Engineer · Amsterdam · Remote.**
-
-**Stack:** Vue.js, Nuxt, SCSS.
-
-- Sole frontend for the whole product surface, three apps from scratch:
-  marketing site (https://www.boxexchanger.net/en), trading demo, admin panel.
-- Crypto-exchange forms with multi-step validation, auth and registration flows, partners directory, search and filter UIs across thousands of items.
-- Translated complex finance flows (rate calculations, fee disclosure, AML / KYC steps) into UIs that don't drop users mid-transaction. Conversion was the team's primary KPI.
-
-### OptDyn / Subutai — Jun 2018 to Jul 2019 · 1 y 1 m
-
-**Frontend Engineer · Delaware · Remote.**
-
-**Stack:** Angular 1.5, jQuery, DataTables, Three.js.
-
-- Built and shipped the Subutai.io marketing site.
-- Implemented core product flows for Bazaar: refactored legacy code, removed unused libs, and modernised dependencies.
-- Browser extension that generated PGP keys for the user's wallet after auth.
-- Container backup and snapshot UIs (docker-style snapshots, rendered client-side from raw API data).
-- Heavy data-table work: sortable, filterable, resizable, with custom cell renderers.
-- 3D globe visualisation via Three.js for the network topology view.
+- **NEO DOC** · Jul 2021 to Oct 2021 · Frontend Engineer, tech lead of the MVP · Bishkek. Booking service: calendar with slot availability, order forms. Vue.
+- **AZARA** · Jul 2020 to Apr 2021 · Frontend Engineer · Amsterdam, remote. Crypto exchange front-end with a real-time order book over WebSocket. Vue, Nuxt.
+- **BoxExchanger** · Mar 2019 to Aug 2020 · Frontend Engineer, sole frontend · Amsterdam, remote. Exchange product: marketing site, trading demo and admin panel from scratch. Vue, Nuxt.
+- **OptDyn / Subutai** · Jun 2018 to Jul 2019 · Frontend Engineer · Delaware, remote. Peer-to-peer cloud platform: marketplace and container backup interfaces, PGP key generation in a browser extension, a Three.js network globe. AngularJS.
 
 ---
 
