@@ -2,7 +2,7 @@
 
 **Stack:** TypeScript, React 19, Next.js, Vue.js, Nuxt, Electron, Node.js
 **Niches:** real-time chat, virtualized lists, FinTech / crypto exchange UIs, AI-driven tooling
-**Location:** Bishkek, Kyrgyzstan · UTC+6 (MSK+3) · remote
+**Location:** Astana, Kazakhstan · UTC+5 (MSK+2) · remote
 **Email:** homeronkis@gmail.com
 **LinkedIn:** https://www.linkedin.com/in/igor-kim-45a3b817a/
 **Live CV:** https://homeronkis.github.io/CV_homeronkis/
@@ -42,7 +42,7 @@ Public demo (EN/RU): https://demo.heiks.uk
 
 **State management:** Redux Toolkit, MobX-State-Tree, Zustand, TanStack Query (React Query), Vuex.
 
-**Real-time / messaging:** WebSockets, Matrix JS SDK + Synapse, Olm/Megolm encryption, virtualized lists (react-window, react-virtualized, custom), Intersection Observer flows, OpenGraph link previews, paste-from-clipboard attachment pipelines.
+**Real-time / messaging:** WebSockets, WebRTC, Matrix JS SDK + Synapse, Olm/Megolm encryption, virtualized lists (react-window, react-virtualized, custom), Intersection Observer flows, OpenGraph link previews, paste-from-clipboard attachment pipelines.
 
 **Cross-platform:** Electron (multi-window IPC, native menus, file system integration, system tray), PWA (service workers, Web Push VAPID, offline cache, manifest icons, iOS standalone).
 
@@ -64,20 +64,24 @@ Public demo (EN/RU): https://demo.heiks.uk
 
 ## Experience
 
-### Redux Externals — Mar 2022 to present · 4 y 6 m
+### Redux Externals — Mar 2022 to present · 4 y 8 m
 
 **Senior Frontend Engineer · Remote.**
 
-**Stack:** React, Redux Toolkit, TypeScript, Electron, Jest, MongoDB, virtualized lists.
+**Stack:** React, Redux Toolkit, TypeScript, Electron, WebSocket, WebRTC, TanStack Virtual, Jest, Playwright, MongoDB.
 
 Corporate communications client with video calling. I own the chat module in the desktop
 and web versions. Client and product are under NDA.
 
+- Rebuilt the channel thread list on TanStack Virtual: scroll jumps fell from up to 440 px to under 0.4 px, validated on test channels of up to 5,000 threads.
+- Made WebRTC meetings resilient in the iOS installed web app (PWA): microphone recovery after device lock, reconnection after background suspension closes the sockets.
 - Virtualized message lists: 10k+ messages per thread, opening scrolled straight to the bottom and staying smooth on low-end machines (react-window + Intersection Observer).
 - Detached chat windows over Electron IPC: open any thread in a separate window, drag it across monitors, and state stays in sync across all of them.
 - Attachment pipeline: upload with progress, paste-from-clipboard, image preview, exponential-backoff retry on flaky network.
 - Read-receipt batching with an Intersection Observer. A message marks as read only when it's actually on screen, and reads are batched into one server call per second instead of one per message.
 - Custom context menus on attachments and messages, keyboard shortcuts, polished hover/focus states.
+- Write and maintain tests within a regression suite of about 4,000 Jest tests; validate changes across Chromium, Firefox, Electron and iOS with Playwright and on real devices.
+- Assessed 129 open frontend issues for release readiness, identified the production blockers and set the fix order.
 
 ### NEO DOC — Jul 2021 to Oct 2021 · 4 m
 
@@ -139,7 +143,7 @@ and web versions. Client and product are under NDA.
 
 ---
 
-## Personal project
+## Personal projects
 
 ### Heiks — personal production AI dashboard · 2024 to present
 
@@ -156,6 +160,23 @@ My first full-stack system built from scratch — backend, frontend and infrastr
 - VAPID Web Push + service worker with offline cache and background pipeline-completion notifier. Diagnosed and shipped a fix for a pywebpush 2.x ↔ py_vapid PEM-vs-DER mismatch in production.
 - Cloudflare Tunnel + Cloudflare Access (Google OAuth) for zero-port-forward delivery on a residential connection.
 - Test discipline: 1000+ backend tests running in ~15s, 63 Vitest unit tests, an 81-check Playwright e2e smoke, CI with lint + typecheck + build + tests. Every bugfix lands test-first. Lazy chunks for non-landing pages cut initial bundle ~30%.
+
+### Duty Engineer — interactive simulator of a backend on-call shift · 2026
+
+**Solo engineer · Live: https://duty.heiks.uk**
+
+**Stack:** TypeScript, PixiJS, Vite, Pyodide, Vitest, Node.js.
+
+- Scenarios on database replication, caching, queues, connection pools and failover, with Go and Python exercises that run in the browser.
+- Accounts and progress sync through a dependency-free Node.js API; 450+ automated tests.
+
+### Front2Back — full-stack learning platform · 2026
+
+**Solo engineer · Live: https://f2b.heiks.uk**
+
+**Stack:** React 19, TypeScript, CodeMirror, FastAPI, PostgreSQL, Docker.
+
+- In-browser code editor, automated exercise checks, audio lessons and saved progress.
 
 ---
 
@@ -174,7 +195,7 @@ My first full-stack system built from scratch — backend, frontend and infrastr
 **LinkedIn:** https://www.linkedin.com/in/igor-kim-45a3b817a/
 **Live CV (rendered):** https://homeronkis.github.io/CV_homeronkis/
 **GitHub:** https://github.com/homeronkis
-**Location:** Bishkek, Kyrgyzstan (UTC+6)
+**Location:** Astana, Kazakhstan (UTC+5)
 
-Available: remote, full-time, UTC+6 (MSK+3).
-Kyrgyzstan is an EAEU member state — no work permit required for employment in Russia.
+Available: remote, full-time, UTC+5 (MSK+2).
+Kyrgyz citizen (EAEU member state) — no work permit required for employment in Russia.
