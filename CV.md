@@ -19,7 +19,7 @@ Most of that time has been chat and finance. For the last four and a half years 
 the chat module of a corporate communications client with video calling — 10k+ message
 threads virtualized, detached chat windows over Electron IPC, batched read-receipts. Before
 that I built a Matrix-protocol chat product from zero at Bastyon (formerly Pocketnet), solo
-for six months and then leading a two-engineer team, with Olm/Megolm end-to-end encryption
+for six months and then leading one full-time engineer, with Olm/Megolm end-to-end encryption
 and device cross-signing. Earlier: crypto exchanges in Amsterdam, where a real-time order
 book over WebSocket and multi-step AML/KYC flows held conversion as the team's primary KPI.
 
@@ -89,7 +89,7 @@ and web versions. Client and product are under NDA.
 
 **Stack:** Vue.js, Matrix JS SDK, Synapse, Olm/Megolm E2E encryption, Docker.
 
-- Built the entire chat product on Matrix protocol from zero. Solo for the first 6 months, then led a two-engineer team for the remaining 9 months.
+- Built the entire chat product on Matrix protocol from zero. Solo for the first 6 months, then led one full-time engineer for the remaining 9 months.
 - Roughly 60% of the Matrix JS SDK surface used; the integration layer is reusable as a library on any future Matrix-based project.
 - Direct and group chats, contact management with search across thousands of users, invites, group admin (members, files, images, rename, mute, kick).
 - Message types: text, images with inline preview, files with progress / download / preview, URL link previews via OpenGraph, image gallery, reply threads.
