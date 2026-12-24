@@ -46,13 +46,6 @@
     font-size:12.5px;color:var(--soft)}
   .dot{flex:0 0 auto;width:6px;height:6px;border-radius:50%;background:#3f8f5e;
     transform:translateY(-2px)}
-  .live{display:inline-flex;align-items:center;gap:8px;margin-top:18px;
-    font-size:12.5px;font-weight:600;letter-spacing:.01em;color:#fff;
-    background:var(--accent);padding:9px 16px;border-radius:3px;
-    text-decoration:none;transition:filter .15s}
-  .live:hover{filter:brightness(1.12);text-decoration:none}
-  html[data-theme="dark"] .live{color:#0e1116}
-
   .toggle{position:absolute;top:26px;right:30px;border:1px solid var(--line);
     background:var(--bg);color:var(--soft);width:36px;height:34px;border-radius:3px;
     cursor:pointer;font-size:12px;font-weight:600;font-family:'JetBrains Mono',monospace;
@@ -130,7 +123,12 @@
     body{background:#fff}
     .sheet{box-shadow:none;border:none;margin:0;max-width:none}
     .toggle{display:none}
-    .job{break-inside:avoid}
+    @page{size:A4;margin:9mm}
+    .sheet{zoom:.8}
+    .grid{grid-template-columns:230px 1fr}
+    aside{order:0;border-right:1px solid var(--line);border-top:none}
+    main{order:1}
+    ul.b li{break-inside:avoid}
   }
   </style>
 </head>
@@ -140,16 +138,13 @@
     <button class="toggle" id="langBtn" title="Сменить язык / Switch language" aria-label="Switch language">RU</button>
     <button class="toggle" id="themeBtn" title="Switch theme" aria-label="Switch theme">🌙</button>
     <div class="name">Igor Kim</div>
-    <div class="role" data-ru="Senior Frontend-разработчик · React / TypeScript">Senior Frontend Engineer · React / TypeScript</div>
+    <div class="role" data-ru="Senior Frontend-разработчик · React / TypeScript / Electron">Senior Frontend Engineer · React / TypeScript / Electron</div>
     <div class="meta">
-      <span data-ru="<b>8 лет</b> · real-time интерфейсы"><b>8 years</b> · frontend, real-time interfaces</span>
+      <span data-ru="<b>8 лет</b> · чаты, видеозвонки, real-time"><b>8 years</b> · chat, video calls, real-time UIs</span>
       <span data-ru="📍 Астана, Казахстан · UTC+5">📍 Astana, Kazakhstan · UTC+5</span>
       <span data-ru="🌐 Удалённо">🌐 Remote</span>
     </div>
     <div class="avail"><span class="dot"></span> <span data-ru="Рассматриваю предложения · удалённо, full-time / контракт · гражданство КР (ЕАЭС) — патент и разрешение на работу в РФ не нужны">Open to offers · remote, full-time / contract · Kyrgyz citizen (EAEU) — no work permit required in Russia</span></div>
-    <a class="live" href="https://duty.heiks.uk" target="_blank" rel="noopener" data-ru="▸ Дежурный инженер">▸ Duty Engineer</a>
-    <a class="live" href="https://f2b.heiks.uk" target="_blank" rel="noopener">▸ Front2Back</a>
-    <a class="live" href="https://kids.heiks.uk" target="_blank" rel="noopener" data-ru="▸ Тыковка">▸ Tykovka</a>
   </header>
 
   <div class="grid">
@@ -159,39 +154,28 @@
         <a href="mailto:homeronkis@gmail.com"><b>✉</b> homeronkis@gmail.com</a>
         <a href="https://www.linkedin.com/in/igor-kim-45a3b817a/"><b>in</b> linkedin.com/in/igor-kim</a>
         <a href="https://github.com/homeronkis"><b>gh</b> github.com/homeronkis</a>
-        <a href="https://duty.heiks.uk"><b>◆</b> duty.heiks.uk</a>
-        <a href="https://f2b.heiks.uk"><b>◆</b> f2b.heiks.uk</a>
-        <a href="https://kids.heiks.uk"><b>◆</b> kids.heiks.uk</a>
+        <a href="https://t.me/way1ks"><b>tg</b> @way1ks</a>
       </section>
 
       <section>
         <h2 data-ru="Ключевой стек">Core stack</h2>
         <div class="chips">
-          <span class="chip">TypeScript</span><span class="chip">React 19</span><span class="chip">Next.js</span>
-          <span class="chip">Vue 2/3</span><span class="chip">Nuxt</span><span class="chip">Electron</span>
-          <span class="chip">Node.js</span><span class="chip">FastAPI</span>
+          <span class="chip">React</span><span class="chip">TypeScript</span><span class="chip">Redux Toolkit</span>
+          <span class="chip">Electron</span><span class="chip">WebSocket</span><span class="chip">WebRTC</span>
+          <span class="chip">Vue / Nuxt</span>
         </div>
       </section>
 
       <section>
         <h2 data-ru="Навыки">Skills</h2>
-        <div class="skillgrp"><div class="t" data-ru="Состояние">State</div><div class="chips">
-          <span class="chip">Redux Toolkit</span><span class="chip">Zustand</span><span class="chip">TanStack Query</span>
-        </div></div>
-        <div class="skillgrp"><div class="t" data-ru="Real-time / мессенджинг">Real-time / messaging</div><div class="chips">
-          <span class="chip">WebSockets</span><span class="chip">WebRTC</span><span class="chip">Matrix JS SDK</span><span class="chip">Olm/Megolm E2E</span><span class="chip">virtualized lists</span>
-        </div></div>
-        <div class="skillgrp"><div class="t" data-ru="Кроссплатформенность">Cross-platform</div><div class="chips">
-          <span class="chip">Electron multi-window IPC</span><span class="chip">PWA</span><span class="chip">Web Push (VAPID)</span>
-        </div></div>
-        <div class="skillgrp"><div class="t" data-ru="Стили / анимация">Styling / motion</div><div class="chips">
-          <span class="chip">Tailwind</span><span class="chip">SCSS/Less</span><span class="chip">Framer Motion</span>
+        <div class="skillgrp"><div class="t" data-ru="Производительность и чат">Performance &amp; chat</div><div class="chips">
+          <span class="chip">TanStack Virtual</span><span class="chip">react-window</span><span class="chip">Matrix JS SDK</span><span class="chip">E2E encryption</span>
         </div></div>
         <div class="skillgrp"><div class="t" data-ru="Тестирование / сборка">Testing / build</div><div class="chips">
-          <span class="chip">Jest</span><span class="chip">Playwright</span><span class="chip">Vite</span><span class="chip">GitHub Actions</span>
+          <span class="chip">Jest</span><span class="chip">Playwright</span><span class="chip">Vitest</span><span class="chip">Vite</span><span class="chip">Webpack</span>
         </div></div>
-        <div class="skillgrp"><div class="t" data-ru="AI-инструменты">AI tooling</div><div class="chips">
-          <span class="chip">Anthropic / Claude API</span><span class="chip">MCP servers</span><span class="chip">LLM ranking pipelines</span>
+        <div class="skillgrp"><div class="t" data-ru="В личных проектах">In personal projects</div><div class="chips">
+          <span class="chip">React 19</span><span class="chip">TanStack Query</span><span class="chip">FastAPI</span><span class="chip">Node.js</span><span class="chip">MCP</span><span class="chip">PWA</span>
         </div></div>
       </section>
 
@@ -216,9 +200,7 @@
     <main>
       <section class="summary">
         <h2 data-ru="О себе">Summary</h2>
-        <p data-ru="Senior Frontend-разработчик, <b>8 лет</b> вывожу в продакшн веб- и десктоп-приложения. Глубоко в <b>чатах реального времени под нагрузкой</b> (Matrix SDK, виртуализация тредов на 10k+ сообщений), <b>FinTech / биржевых интерфейсах</b>, десктоп-клиентах на <b>Electron</b> и инструментах, вызываемых AI-агентами; над этим работаю в последнее время.">Senior Frontend Engineer with <b>8 years</b> shipping production web and desktop apps. Deep in <b>real-time chat at scale</b> (Matrix SDK, 10k+ virtualized message threads), <b>FinTech / exchange UIs</b>, <b>Electron</b> desktop clients, and, lately, AI-agent-callable tooling of my own.</p>
-        <p data-ru="Последние четыре с половиной года веду модуль чата в корпоративном клиенте для коммуникаций с видеозвонками (заказчик и продукт под NDA). До этого — протокол Matrix с нуля в Bastyon, биржевые платформы в Амстердаме. В большинстве проектов — единственный фронтенд-разработчик или лид по чату; уверенно веду клиентскую часть от и до.">For the last four and a half years I have owned the chat module of a corporate communications client with video calling (client and product under NDA). Before that: Matrix protocol from scratch at Bastyon, exchange platforms in Amsterdam. On most of them I was the sole frontend or the chat lead. I work best owning the client side end to end.</p>
-        <p data-ru="Параллельно с работой веду <b>Heiks</b> — личный продакшн-дашборд на React 19 / Vite / FastAPI: 46 подключаемых приложений, встроенный MCP-сервер на 32 инструмента (AI-агент работает с теми же интерфейсами, что и человек) и многопровайдерная LLM-цепочка с graceful-деградацией. 1000+ бэкенд-тестов, 81 проверка Playwright e2e, CI.">Alongside work I run <b>Heiks</b>, a personal production dashboard on React 19 / Vite / FastAPI: 46 pluggable apps, a built-in MCP server with 32 tools (an AI agent acts on the same surfaces a human does) and a multi-provider LLM fallback chain with graceful degradation. 1000+ backend tests, an 81-check Playwright e2e suite, CI.</p>
+        <p data-ru="Senior Frontend-разработчик, <b>8 лет</b> в продакшене. Делаю сложные интерфейсы реального времени: <b>чаты, видеозвонки, биржевые стаканы</b>. Последние четыре с половиной года веду модуль чата в корпоративном клиенте с видеозвонками (веб и Electron), до этого с нуля построил чат со сквозным шифрованием на Matrix: полгода один, затем вёл разработчика.">Senior Frontend Engineer with <b>8 years</b> in production. I build complex real-time interfaces: <b>chat, video calls, exchange order books</b>. For the last four and a half years I have owned the chat module of a corporate client with video calling (web and Electron); before that I built an end-to-end encrypted Matrix chat from zero, solo for six months and then leading one engineer.</p>
       </section>
 
       <section>
@@ -229,14 +211,11 @@
           <div class="job-sub" data-ru="Корпоративный клиент для коммуникаций с видеозвонками · удалённо · заказчик и продукт под NDA">Corporate communications client with video calling · Remote · client and product under NDA</div>
           <div class="stackline"><span data-ru="<b>Стек:</b>"><b>Stack:</b></span> React, Redux Toolkit, TypeScript, Electron, WebSocket, WebRTC, TanStack Virtual, Jest, Playwright, MongoDB</div>
           <ul class="b">
-            <li data-ru="Перевёл список тредов канала на TanStack Virtual: скачки прокрутки уменьшились с 440 px до менее 0,4 px; проверено на тестовых каналах до 5000 тредов.">Rebuilt the channel thread list on TanStack Virtual: scroll jumps fell from up to 440 px to under 0.4 px, validated on test channels of up to 5,000 threads.</li>
-            <li data-ru="Повысил устойчивость WebRTC-встреч в установленном веб-приложении на iOS (PWA): микрофон восстанавливается после блокировки экрана, соединение — после того как система закрывает сокеты в фоне.">Made WebRTC meetings resilient in the iOS installed web app (PWA): microphone recovery after device lock, reconnection after background suspension closes the sockets.</li>
-            <li data-ru="Вёл модуль чата; виртуализированные списки держат 10k+ сообщений в треде с мгновенным скроллом вниз и без лагов на слабых машинах.">Owned the chat module; virtualized lists handle 10k+ messages/thread with instant scroll-to-bottom and no jank on low-end machines.</li>
-            <li data-ru="Отдельные окна чата через Electron IPC — тред в своём окне, перетаскивание между мониторами, синхронизация состояния между окнами.">Detached chat windows over Electron IPC: open a thread in its own window, drag it across monitors, and state stays synced across them.</li>
-            <li data-ru="Пайплайн вложений: прогресс загрузки, вставка из буфера, превью изображений, повтор с экспоненциальной задержкой при нестабильной сети.">Attachment pipeline: upload progress, paste-from-clipboard, image preview, exponential-backoff retry on flaky network.</li>
-            <li data-ru="Батчинг отметок о прочтении через Intersection Observer — один запрос в секунду вместо одного на каждое сообщение.">Read-receipt batching with an Intersection Observer: one server call per second instead of one per message.</li>
-            <li data-ru="Пишу и поддерживаю тесты в регрессионном наборе около 4000 тестов (Jest); проверяю изменения в Chromium, Firefox, Electron и на iOS — через Playwright и на реальных устройствах.">Write and maintain tests within a regression suite of about 4,000 Jest tests; validate changes across Chromium, Firefox, Electron and iOS with Playwright and on real devices.</li>
-            <li data-ru="Перед релизом разобрал 129 открытых фронтенд-задач, выделил блокирующие выход в прод и определил порядок исправления.">Assessed 129 open frontend issues for release readiness, identified the production blockers and set the fix order.</li>
+            <li data-ru="<b>Производительность.</b> Перевёл список тредов на TanStack Virtual: скачки прокрутки уменьшились с 440 px до менее 0,4 px на тестовых каналах до 5000 тредов. Лента держит 10k+ сообщений в треде без лагов на слабых машинах."><b>Performance.</b> Rebuilt the thread list on TanStack Virtual: scroll jumps fell from up to 440 px to under 0.4 px on test channels of up to 5,000 threads. Message lists hold 10k+ messages per thread with no jank on low-end machines.</li>
+            <li data-ru="<b>Видеозвонки.</b> Повысил устойчивость WebRTC-встреч в веб-приложении на iOS: микрофон возвращается после блокировки экрана, соединение восстанавливается после работы в фоне."><b>Video calls.</b> Made WebRTC meetings resilient in the iOS web app: the microphone recovers after device lock, the connection after background suspension.</li>
+            <li data-ru="<b>Electron.</b> Сделал отдельные окна чата: тред в своём окне, перетаскивание между мониторами, общее состояние во всех окнах через IPC."><b>Electron.</b> Built detached chat windows: a thread in its own window, dragged across monitors, with state synced over IPC.</li>
+            <li data-ru="<b>Нагрузка на сервер.</b> Объединил отметки о прочтении: один запрос в секунду вместо одного на каждое сообщение."><b>Server load.</b> Batched read receipts: one call per second instead of one per message.</li>
+            <li data-ru="<b>Качество и релизы.</b> Поддерживаю регрессионный набор около 4000 тестов Jest, проверяю изменения в Chromium, Firefox, Electron и на iOS. Перед релизом разобрал 129 открытых задач, выделил блокирующие и определил порядок исправления."><b>Quality and releases.</b> Maintain tests in a regression suite of about 4,000 Jest tests and validate changes in Chromium, Firefox, Electron and iOS. Assessed 129 open issues before a release, identified the blockers and set the fix order.</li>
           </ul>
         </div>
 
@@ -248,7 +227,6 @@
             <li data-ru="Построил весь чат-продукт на Matrix с нуля — полгода в одиночку, затем вёл одного разработчика на полной занятости.">Built the entire chat product on Matrix from zero. Solo for 6 months, then leading one full-time engineer.</li>
             <li data-ru="Личные и групповые чаты, поиск контактов среди тысяч пользователей, админка групп, треды ответов, OpenGraph-превью ссылок.">Direct &amp; group chats, contact search across thousands of users, group admin, reply threads, OpenGraph link previews.</li>
             <li data-ru="Сквозное шифрование: верификация ключей Olm/Megolm, кросс-подпись устройств, шифрованные вложения.">End-to-end encryption: Olm/Megolm key verification, device cross-signing, encrypted attachments.</li>
-            <li data-ru="Единая кодовая база для десктопа, планшета и мобильных.">Single codebase serving desktop, tablet and mobile.</li>
           </ul>
         </div>
 
@@ -266,59 +244,16 @@
       <section>
         <h2 data-ru="Личные проекты">Personal projects</h2>
 
-<div class="job">
-          <div class="job-h"><div class="job-title"><span data-ru="Единственный инженер">Solo engineer</span> — <span class="co">Heiks</span></div><div class="job-when">2024 — present</div></div>
-          <div class="job-sub" data-ru="Личный проект · первая full-stack система, собранная с нуля">Personal project · my first full-stack system built from scratch</div>
-          <div class="stackline"><span data-ru="<b>Стек:</b>"><b>Stack:</b></span> React 19, TypeScript, Vite, TanStack Query, Framer Motion, FastAPI, Pydantic, Playwright, Cloudflare Tunnel</div>
-          <ul class="b">
-            <li data-ru="Архитектура подключаемых приложений, 46 штук: каждая фича — самодостаточный контейнер, объявляющий UI, REST API и MCP-инструменты; добавить фичу — положить папку, ядро не правится.">Pluggable apps architecture, 46 apps: each feature is a self-contained container that declares its UI, REST API and MCP-callable tools. Adding a feature is dropping a folder; no core wiring.</li>
-            <li data-ru="Встроенный MCP-сервер: 32 инструмента из 15 приложений через один JSON-RPC 2.0 эндпоинт; Claude Desktop и Cursor читают и пишут реальные данные дашборда.">Built-in MCP server: 32 tools across 15 apps over one JSON-RPC 2.0 endpoint; Claude Desktop and Cursor read and write real dashboard data.</li>
-            <li data-ru="LLM-слой надёжности: упорядоченная цепочка фолбэков (Claude CLI → GLM → локальная Ollama) с graceful-деградацией и изоляцией контекста подпроцессов; скоринг вакансий и новостей по контракту на структурированный JSON.">LLM reliability layer: an ordered fallback chain (Claude CLI → GLM → local Ollama) with graceful degradation and subprocess context isolation; jobs and news scored against a structured-JSON contract.</li>
-            <li data-ru="Fail-closed авторизация: единый middleware закрывает каждый /api/*-роут по verified-идентичности Cloudflare Access; отдельный демо-хост: только разрешённые AI-генерации, copy-on-write данные на посетителя и per-IP rate-limit.">Fail-closed authorization: a single middleware gates every /api/* route off a Cloudflare Access-verified identity; a separate demo host with an allowlist of AI generations, copy-on-write data per visitor and per-IP rate limiting.</li>
-            <li data-ru="VAPID Web Push + service worker с офлайн-кэшем; нашёл и починил в проде расхождение PEM-vs-DER в pywebpush.">VAPID Web Push + service worker with offline cache; diagnosed &amp; fixed a pywebpush PEM-vs-DER mismatch in production.</li>
-            <li data-ru="1000+ бэкенд-тестов за ~15 секунд, 63 Vitest, 81 проверка Playwright e2e, CI с линтом и сборкой; ленивые чанки срезали начальный бандл на ~30%.">1000+ backend tests in ~15s, 63 Vitest unit tests, an 81-check Playwright e2e smoke, CI with lint and build; lazy chunks cut initial bundle ~30%.</li>
-          </ul>
-        </div>
-
         <div class="job">
-          <div class="job-h"><div class="job-title"><span data-ru="Единственный инженер">Solo engineer</span> — <span class="co" data-ru="«Дежурный инженер»">Duty Engineer</span></div><div class="job-when">2026</div></div>
-          <div class="job-sub" data-ru="Интерактивный симулятор дежурства бэкенд-инженера · <a href='https://duty.heiks.uk' target='_blank' rel='noopener'>duty.heiks.uk</a>">Interactive simulator of a backend on-call shift · <a href='https://duty.heiks.uk' target='_blank' rel='noopener'>duty.heiks.uk</a></div>
-          <div class="stackline"><span data-ru="<b>Стек:</b>"><b>Stack:</b></span> TypeScript, PixiJS, Vite, Pyodide, Vitest, Node.js</div>
           <ul class="b">
-            <li data-ru="Сценарии про репликацию базы, кэш, очереди, пулы соединений и failover; задания на Go и Python с запуском кода в браузере.">Scenarios on database replication, caching, queues, connection pools and failover, with Go and Python exercises that run in the browser.</li>
-            <li data-ru="Аккаунты и синхронизация прогресса — API на Node.js без зависимостей; 450+ автотестов.">Accounts and progress sync through a dependency-free Node.js API; 450+ automated tests.</li>
-          </ul>
-        </div>
-
-        <div class="job">
-          <div class="job-h"><div class="job-title"><span data-ru="Единственный инженер">Solo engineer</span> — <span class="co">Front2Back</span></div><div class="job-when">2026</div></div>
-          <div class="job-sub" data-ru="Учебная платформа, фронтенд и бэкенд · <a href='https://f2b.heiks.uk' target='_blank' rel='noopener'>f2b.heiks.uk</a>">Full-stack learning platform · <a href='https://f2b.heiks.uk' target='_blank' rel='noopener'>f2b.heiks.uk</a></div>
-          <div class="stackline"><span data-ru="<b>Стек:</b>"><b>Stack:</b></span> React 19, TypeScript, CodeMirror, FastAPI, PostgreSQL, Docker</div>
-          <ul class="b">
-            <li data-ru="Редактор кода в браузере, автопроверка заданий, аудиоуроки и сохранение прогресса.">In-browser code editor, automated exercise checks, audio lessons and saved progress.</li>
-          </ul>
-        </div>
-
-        <div class="job">
-          <div class="job-h"><div class="job-title"><span data-ru="Единственный инженер">Solo engineer</span> — <span class="co" data-ru="«Тыковка»">Tykovka</span></div><div class="job-when">2026</div></div>
-          <div class="job-sub" data-ru="Офлайн-приложение с играми и сказками для малышей · <a href='https://kids.heiks.uk' target='_blank' rel='noopener'>kids.heiks.uk</a>">Offline-first web app with games and stories for toddlers (in Russian) · <a href='https://kids.heiks.uk' target='_blank' rel='noopener'>kids.heiks.uk</a></div>
-          <div class="stackline"><span data-ru="<b>Стек:</b>"><b>Stack:</b></span> JavaScript, PWA, Service Worker, Playwright</div>
-          <ul class="b">
-            <li data-ru="60+ мини-игр, мультики и озвученные сказки; работает без сети и ставится на домашний экран, без рекламы и регистрации.">60+ mini-games, cartoons and narrated stories; works offline and installs to the home screen, with no ads or sign-up.</li>
-            <li data-ru="Автотесты проходят игры от начала до конца на разных уровнях сложности.">Automated tests play the games from start to finish across difficulty levels.</li>
+            <li data-ru="<b>Heiks</b> · с 2024 · личный дашборд: React 19, TypeScript, FastAPI. 46 подключаемых приложений, MCP-сервер на 32 инструмента для AI-агентов, 1000+ бэкенд-тестов, e2e на Playwright."><b>Heiks</b> · since 2024 · personal dashboard: React 19, TypeScript, FastAPI. 46 pluggable apps, an MCP server with 32 tools for AI agents, 1000+ backend tests, Playwright e2e.</li>
+            <li data-ru="<b>«Дежурный инженер»</b> · 2026 · <a href='https://duty.heiks.uk' target='_blank' rel='noopener'>duty.heiks.uk</a> · симулятор ночной смены бэкенд-инженера: TypeScript, PixiJS, запуск Go и Python в браузере."><b>Duty Engineer</b> · 2026 · <a href='https://duty.heiks.uk' target='_blank' rel='noopener'>duty.heiks.uk</a> · simulator of a backend on-call shift: TypeScript, PixiJS, Go and Python running in the browser.</li>
+            <li data-ru="<b>Front2Back</b> · 2026 · <a href='https://f2b.heiks.uk' target='_blank' rel='noopener'>f2b.heiks.uk</a> · учебная платформа: React 19, FastAPI, PostgreSQL, редактор кода с автопроверкой заданий."><b>Front2Back</b> · 2026 · <a href='https://f2b.heiks.uk' target='_blank' rel='noopener'>f2b.heiks.uk</a> · learning platform: React 19, FastAPI, PostgreSQL, a code editor with automated checks.</li>
+            <li data-ru="<b>«Тыковка»</b> · 2026 · <a href='https://kids.heiks.uk' target='_blank' rel='noopener'>kids.heiks.uk</a> · офлайн-приложение (PWA) для малышей: 60+ мини-игр, автотесты проходят их до конца."><b>Tykovka</b> · 2026 · <a href='https://kids.heiks.uk' target='_blank' rel='noopener'>kids.heiks.uk</a> · offline-first PWA for toddlers (in Russian): 60+ mini-games, played through by automated tests.</li>
           </ul>
         </div>
       </section>
 
-      <section>
-        <h2 data-ru="Ключевые направления">Focus areas</h2>
-        <div class="niche">
-          <div class="ncard"><div class="nt" data-ru="Чаты реального времени под нагрузкой">Real-time chat at scale</div><p data-ru="Matrix JS SDK, Olm/Megolm E2E, виртуализация тредов на 10k+ сообщений, батчинг отметок о прочтении, пайплайны вложений из буфера.">Matrix JS SDK, Olm/Megolm E2E, virtualized 10k+ message threads, batched read-receipts, clipboard attachment pipelines.</p></div>
-          <div class="ncard"><div class="nt" data-ru="FinTech / биржевые интерфейсы">FinTech / exchange UIs</div><p data-ru="Биржевые стаканы в реальном времени по WebSocket, многошаговая валидация и KYC-флоу, заточенные под удержание конверсии как главного KPI.">Real-time order books over WebSocket, multi-step validation &amp; KYC flows built to hold conversion as the primary KPI.</p></div>
-          <div class="ncard"><div class="nt" data-ru="Производительность">Performance</div><p data-ru="Профилирование рендера, разбиение бандла (срез ~30% начального), ленивая загрузка через intersection-observer, виртуализация на реально больших данных.">Render profiling, bundle splitting (~30% initial-bundle cut), intersection-observer lazy loading, virtualization on real-world-large data.</p></div>
-          <div class="ncard"><div class="nt" data-ru="AI-осознанные фронтенды">AI-aware frontends</div><p data-ru="Плагинные архитектуры, отдающие UI + REST + MCP-инструменты, чтобы агент Claude/GPT работал с теми же интерфейсами, что и человек.">Plugin architectures exposing UI + REST + MCP tools so a Claude/GPT agent acts on the same surfaces a human uses.</p></div>
-        </div>
-      </section>
     </main>
   </div>
 
@@ -352,6 +287,7 @@
     langBtn.addEventListener('click', function(){
       setLang(root.getAttribute('lang') === 'ru' ? 'en' : 'ru');
     });
+    if (new URLSearchParams(location.search).get('lang') === 'ru') setLang('ru');
   })();
 </script>
 </body>

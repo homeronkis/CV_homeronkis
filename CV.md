@@ -1,173 +1,64 @@
 # Igor Kim — Senior Frontend Engineer
 
-**Stack:** TypeScript, React 19, Next.js, Vue.js, Nuxt, Electron, Node.js
-**Niches:** real-time chat, virtualized lists, FinTech / crypto exchange UIs, AI-driven tooling
-**Location:** Astana, Kazakhstan · UTC+5 (MSK+2) · remote
-**Email:** homeronkis@gmail.com
-**LinkedIn:** https://www.linkedin.com/in/igor-kim-45a3b817a/
-**Live CV:** https://homeronkis.github.io/CV_homeronkis/
-**GitHub:** https://github.com/homeronkis
+React · TypeScript · Electron · real-time web
 
----
+**Location:** Astana, Kazakhstan · UTC+5 · remote
+**Email:** homeronkis@gmail.com · **Telegram:** @way1ks
+**LinkedIn:** https://www.linkedin.com/in/igor-kim-45a3b817a/ · **GitHub:** https://github.com/homeronkis
+**Live CV:** https://homeronkis.github.io/CV_homeronkis/ · Russian: https://homeronkis.github.io/CV_homeronkis/?lang=ru
+
+Open to remote, full-time or contract. Kyrgyz citizen (EAEU) — no work permit required in Russia.
 
 ## Summary
 
-Senior Frontend Engineer, 8 years in production. My specialty is interfaces where something
-heavy happens on the client in real time: chat under load, exchange order books, media.
-
-Most of that time has been chat and finance. For the last four and a half years I've owned
-the chat module of a corporate communications client with video calling — 10k+ message
-threads virtualized, detached chat windows over Electron IPC, batched read-receipts. Before
-that I built a Matrix-protocol chat product from zero at Bastyon (formerly Pocketnet), solo
-for six months and then leading one full-time engineer, with Olm/Megolm end-to-end encryption
-and device cross-signing. Earlier: crypto exchanges in Amsterdam, where a real-time order
-book over WebSocket and multi-step AML/KYC flows held conversion as the team's primary KPI.
-
-On most of these I was the sole frontend or the chat lead. I work best as the person who
-owns the client side end to end.
-
-Alongside work I run Heiks, a personal production dashboard on React 19 / Vite / FastAPI —
-my first full-stack system built from scratch: 46 pluggable apps, a built-in MCP server with
-32 tools an AI agent drives the same way a person does, and a multi-provider LLM fallback
-chain. 1000+ backend tests, an 81-check Playwright e2e suite, CI.
-Live projects: https://duty.heiks.uk, https://f2b.heiks.uk, https://kids.heiks.uk
-
----
+Senior Frontend Engineer with **8 years** in production. I build complex real-time interfaces: **chat, video calls, exchange order books**. For the last four and a half years I have owned the chat module of a corporate client with video calling (web and Electron); before that I built an end-to-end encrypted Matrix chat from zero, solo for six months and then leading one engineer.
 
 ## Skills
 
-**Languages:** TypeScript (daily), JavaScript (ES6+), HTML5, CSS3, Python (FastAPI / pydantic for tooling).
-
-**Frameworks:** React 19 (concurrent, Suspense, hooks-deep), Next.js, Vue 2/3, Nuxt, Electron.
-
-**State management:** Redux Toolkit, MobX-State-Tree, Zustand, TanStack Query (React Query), Vuex.
-
-**Real-time / messaging:** WebSockets, WebRTC, Matrix JS SDK + Synapse, Olm/Megolm encryption, virtualized lists (react-window, react-virtualized, custom), Intersection Observer flows, OpenGraph link previews, paste-from-clipboard attachment pipelines.
-
-**Cross-platform:** Electron (multi-window IPC, native menus, file system integration, system tray), PWA (service workers, Web Push VAPID, offline cache, manifest icons, iOS standalone).
-
-**Styling / motion:** Tailwind, SCSS / Less, styled-components, emotion, Framer Motion, CSS variables for theming.
-
-**Testing / build:** Jest, React Testing Library, Vitest, Playwright, Vite, Webpack, Babel, Docker Compose, GitHub Actions.
-
-**Networking / data:** REST, GraphQL (consumer), Axios / Fetch, REST cache strategies, retry/backoff patterns, network-aware loading.
-
-**Adjacent (personal project, not commercial):** Node.js, FastAPI / Python, Docker, basic blockchain & E2E encryption.
-
-**AI tooling:** built and run an MCP server (32 tools over JSON-RPC 2.0, driven from Claude Desktop / Cursor), multi-provider LLM fallback chains with graceful degradation and subprocess context isolation, prompt design for ranking and generation pipelines.
-
-**Methodology:** Scrum, Agile, async-friendly remote teams.
-
-**Languages (human):** Russian (native), English (technical: reading, writing, async chat).
-
----
+- **Core:** React, TypeScript, Redux Toolkit, Electron, WebSocket, WebRTC, Vue / Nuxt
+- **Performance & chat:** TanStack Virtual, react-window, Matrix JS SDK, E2E encryption
+- **Testing / build:** Jest, Playwright, Vitest, Vite, Webpack
+- **In personal projects:** React 19, TanStack Query, FastAPI, Node.js, MCP, PWA
+- **Languages:** Russian (native), English (technical: reading, writing, async chat)
 
 ## Experience
 
-### Redux Externals — Mar 2022 to present · 4 y 8 m
+### Senior Frontend Engineer — Redux Externals · Mar 2022 — present
 
-**Senior Frontend Engineer · Remote.**
+Corporate communications client with video calling · Remote · client and product under NDA
 
-**Stack:** React, Redux Toolkit, TypeScript, Electron, WebSocket, WebRTC, TanStack Virtual, Jest, Playwright, MongoDB.
+**Stack:** React, Redux Toolkit, TypeScript, Electron, WebSocket, WebRTC, TanStack Virtual, Jest, Playwright, MongoDB
 
-Corporate communications client with video calling. I own the chat module in the desktop
-and web versions. Client and product are under NDA.
+- **Performance.** Rebuilt the thread list on TanStack Virtual: scroll jumps fell from up to 440 px to under 0.4 px on test channels of up to 5,000 threads. Message lists hold 10k+ messages per thread with no jank on low-end machines.
+- **Video calls.** Made WebRTC meetings resilient in the iOS web app: the microphone recovers after device lock, the connection after background suspension.
+- **Electron.** Built detached chat windows: a thread in its own window, dragged across monitors, with state synced over IPC.
+- **Server load.** Batched read receipts: one call per second instead of one per message.
+- **Quality and releases.** Maintain tests in a regression suite of about 4,000 Jest tests and validate changes in Chromium, Firefox, Electron and iOS. Assessed 129 open issues before a release, identified the blockers and set the fix order.
 
-- Rebuilt the channel thread list on TanStack Virtual: scroll jumps fell from up to 440 px to under 0.4 px, validated on test channels of up to 5,000 threads.
-- Made WebRTC meetings resilient in the iOS installed web app (PWA): microphone recovery after device lock, reconnection after background suspension closes the sockets.
-- Virtualized message lists: 10k+ messages per thread, opening scrolled straight to the bottom and staying smooth on low-end machines (react-window + Intersection Observer).
-- Detached chat windows over Electron IPC: open any thread in a separate window, drag it across monitors, and state stays in sync across all of them.
-- Attachment pipeline: upload with progress, paste-from-clipboard, image preview, exponential-backoff retry on flaky network.
-- Read-receipt batching with an Intersection Observer. A message marks as read only when it's actually on screen, and reads are batched into one server call per second instead of one per message.
-- Custom context menus on attachments and messages, keyboard shortcuts, polished hover/focus states.
-- Write and maintain tests within a regression suite of about 4,000 Jest tests; validate changes across Chromium, Firefox, Electron and iOS with Playwright and on real devices.
-- Assessed 129 open frontend issues for release readiness, identified the production blockers and set the fix order.
+### Frontend Developer, Chat Lead — Bastyon · Sep 2020 — Nov 2021
 
-### Bastyon (formerly Pocketnet) — Sep 2020 to Nov 2021 · 1 y 3 m
+Matrix-protocol chat product (formerly Pocketnet) · Remote · live at pocketnet.app
 
-**Frontend Engineer, chat lead · Remote.**
+**Stack:** Vue.js, Matrix JS SDK, Synapse, Olm/Megolm E2E, Docker
 
-**Stack:** Vue.js, Matrix JS SDK, Synapse, Olm/Megolm E2E encryption, Docker.
+- Built the entire chat product on Matrix from zero. Solo for 6 months, then leading one full-time engineer.
+- Direct & group chats, contact search across thousands of users, group admin, reply threads, OpenGraph link previews.
+- End-to-end encryption: Olm/Megolm key verification, device cross-signing, encrypted attachments.
 
-- Built the entire chat product on Matrix protocol from zero. Solo for the first 6 months, then led one full-time engineer for the remaining 9 months.
-- Roughly 60% of the Matrix JS SDK surface used; the integration layer is reusable as a library on any future Matrix-based project.
-- Direct and group chats, contact management with search across thousands of users, invites, group admin (members, files, images, rename, mute, kick).
-- Message types: text, images with inline preview, files with progress / download / preview, URL link previews via OpenGraph, image gallery, reply threads.
-- End-to-end encryption: Olm / Megolm key verification, device cross-signing, encrypted attachments.
-- Single codebase serves desktop, tablet, mobile.
-- Live: https://pocketnet.app/index
+### Earlier experience · 2018 — 2021
 
-### Earlier experience — 2018 to 2021
-
-- **NEO DOC** · Jul 2021 to Oct 2021 · Frontend Engineer, tech lead of the MVP · Bishkek. Booking service: calendar with slot availability, order forms. Vue.
-- **AZARA** · Jul 2020 to Apr 2021 · Frontend Engineer · Amsterdam, remote. Crypto exchange front-end with a real-time order book over WebSocket. Vue, Nuxt.
-- **BoxExchanger** · Mar 2019 to Aug 2020 · Frontend Engineer, sole frontend · Amsterdam, remote. Exchange product: marketing site, trading demo and admin panel from scratch. Vue, Nuxt.
-- **OptDyn / Subutai** · Jun 2018 to Jul 2019 · Frontend Engineer · Delaware, remote. Peer-to-peer cloud platform: marketplace and container backup interfaces, PGP key generation in a browser extension, a Three.js network globe. AngularJS.
-
----
+- **NEO DOC** · 2021 · Frontend Engineer, tech lead of the MVP. Booking service: calendar with slot availability, order forms. Vue.
+- **AZARA** · 2020 — 2021 · Frontend Developer. Crypto exchange front-end with a real-time order book over WebSocket. Vue, Nuxt.
+- **BoxExchanger** · 2019 — 2020 · Frontend Developer, sole frontend. Exchange product: marketing site, trading demo and admin panel from scratch. Vue, Nuxt.
+- **OptDyn / Subutai** · 2018 — 2019 · Frontend Developer. Peer-to-peer cloud platform: marketplace and container backup interfaces, PGP key generation in a browser extension, a Three.js network globe. AngularJS.
 
 ## Personal projects
 
-### Heiks — personal production AI dashboard · 2024 to present
+- **Heiks** · since 2024 · personal dashboard: React 19, TypeScript, FastAPI. 46 pluggable apps, an MCP server with 32 tools for AI agents, 1000+ backend tests, Playwright e2e.
+- **Duty Engineer** · 2026 · https://duty.heiks.uk · simulator of a backend on-call shift: TypeScript, PixiJS, Go and Python running in the browser.
+- **Front2Back** · 2026 · https://f2b.heiks.uk · learning platform: React 19, FastAPI, PostgreSQL, a code editor with automated checks.
+- **Tykovka** · 2026 · https://kids.heiks.uk · offline-first PWA for toddlers (in Russian): 60+ mini-games, played through by automated tests.
 
-**Solo engineer**
+## Education
 
-My first full-stack system built from scratch — backend, frontend and infrastructure.
-
-**Stack:** React 19, TypeScript, Vite, TanStack Query, Framer Motion, FastAPI, Pydantic, Playwright, Vitest, Cloudflare Tunnel.
-
-- Pluggable apps architecture, 46 apps at last count: each feature is a self-contained `apps/{slug}/` container whose manifest.json declares three surfaces (UI, REST API, MCP-callable tools), its data scope, and a whitelist of permissions. Adding a feature is dropping a folder; no core wiring.
-- Built-in MCP server: 32 tools across 15 apps served from one JSON-RPC 2.0 endpoint. Claude Desktop or Cursor read and write real dashboard data; the endpoint is owner-gated.
-- Multi-provider LLM reliability layer: an ordered fallback chain (Claude CLI, then GLM via z.ai, then local Ollama) with graceful degradation, plus subprocess context isolation so coding-session instructions can never bleed into app generations. Jobs/news scoring runs a regex pre-filter, then an LLM ranks candidates against a structured-JSON contract.
-- Fail-closed authorization: a single middleware gates every `/api/*` route off a Cloudflare Access-verified identity, so a new route cannot accidentally ship public. A separate demo host curates an app allowlist, opens only an explicit list of AI generations (no deletes or resets), gives each visitor a copy-on-write data bucket, forces free LLM backends and rate-limits per IP.
-- VAPID Web Push + service worker with offline cache and background pipeline-completion notifier. Diagnosed and shipped a fix for a pywebpush 2.x ↔ py_vapid PEM-vs-DER mismatch in production.
-- Cloudflare Tunnel + Cloudflare Access (Google OAuth) for zero-port-forward delivery on a residential connection.
-- Test discipline: 1000+ backend tests running in ~15s, 63 Vitest unit tests, an 81-check Playwright e2e smoke, CI with lint + typecheck + build + tests. Every bugfix lands test-first. Lazy chunks for non-landing pages cut initial bundle ~30%.
-
-### Duty Engineer — interactive simulator of a backend on-call shift · 2026
-
-**Solo engineer · Live: https://duty.heiks.uk**
-
-**Stack:** TypeScript, PixiJS, Vite, Pyodide, Vitest, Node.js.
-
-- Scenarios on database replication, caching, queues, connection pools and failover, with Go and Python exercises that run in the browser.
-- Accounts and progress sync through a dependency-free Node.js API; 450+ automated tests.
-
-### Front2Back — full-stack learning platform · 2026
-
-**Solo engineer · Live: https://f2b.heiks.uk**
-
-**Stack:** React 19, TypeScript, CodeMirror, FastAPI, PostgreSQL, Docker.
-
-- In-browser code editor, automated exercise checks, audio lessons and saved progress.
-
-### Tykovka — offline-first web app with games and stories for toddlers · 2026
-
-**Solo engineer · Live: https://kids.heiks.uk (in Russian)**
-
-**Stack:** JavaScript, PWA, Service Worker, Playwright.
-
-- 60+ mini-games, cartoons and narrated stories; works offline and installs to the home screen, with no ads or sign-up.
-- Automated tests play the games from start to finish across difficulty levels.
-
----
-
-## Focus areas
-
-- **Real-time chat at scale.** Matrix JS SDK (~60% surface used in production), Olm / Megolm E2E encryption, WebSockets, virtualized 10k+ message threads via react-window + Intersection Observer, paste-from-clipboard attachments, batched read-receipts.
-- **Crypto and FinTech UIs.** Exchange forms, real-time order books over WebSocket, multi-step AML/KYC flows that hold conversion KPI as the team's primary metric.
-- **Performance work.** React render profiling, bundle splitting (lazy chunks for non-landing pages, ~30% initial-bundle cut on my dashboard), intersection-observer lazy loading, network-aware caching, virtualization where the data is real-world large.
-- **AI-aware frontends.** Plugin architectures where each feature exposes a UI, a REST API, and MCP-callable tools, so a Claude or GPT agent can act on the same surfaces a person uses. I keep the LLM side pragmatic: it runs over a subprocess against a structured-JSON contract, with a fallback pool for when it's down.
-
----
-
-## Contact
-
-**Email:** homeronkis@gmail.com
-**LinkedIn:** https://www.linkedin.com/in/igor-kim-45a3b817a/
-**Live CV (rendered):** https://homeronkis.github.io/CV_homeronkis/
-**GitHub:** https://github.com/homeronkis
-**Location:** Astana, Kazakhstan (UTC+5)
-
-Available: remote, full-time, UTC+5 (MSK+2).
-Kyrgyz citizen (EAEU member state) — no work permit required for employment in Russia.
+Developer specialist, Computer Engineering — Polytechnic College, International University of Kyrgyzstan, 2015 — 2017
