@@ -30,7 +30,7 @@ Alongside work I run Heiks, a personal production dashboard on React 19 / Vite /
 my first full-stack system built from scratch: 46 pluggable apps, a built-in MCP server with
 32 tools an AI agent drives the same way a person does, and a multi-provider LLM fallback
 chain. 1000+ backend tests, an 81-check Playwright e2e suite, CI.
-Public demo (EN/RU): https://demo.heiks.uk
+Live projects: https://duty.heiks.uk, https://f2b.heiks.uk, https://kids.heiks.uk
 
 ---
 
@@ -110,7 +110,7 @@ and web versions. Client and product are under NDA.
 
 ### Heiks — personal production AI dashboard · 2024 to present
 
-**Solo engineer · Public demo: https://demo.heiks.uk**
+**Solo engineer**
 
 My first full-stack system built from scratch — backend, frontend and infrastructure.
 
@@ -140,6 +140,15 @@ My first full-stack system built from scratch — backend, frontend and infrastr
 **Stack:** React 19, TypeScript, CodeMirror, FastAPI, PostgreSQL, Docker.
 
 - In-browser code editor, automated exercise checks, audio lessons and saved progress.
+
+### Tykovka — offline-first web app with games and stories for toddlers · 2026
+
+**Solo engineer · Live: https://kids.heiks.uk (in Russian)**
+
+**Stack:** JavaScript, PWA, Service Worker, Playwright.
+
+- 60+ mini-games, cartoons and narrated stories; works offline and installs to the home screen, with no ads or sign-up.
+- Automated tests play the games from start to finish across difficulty levels.
 
 ---
 
