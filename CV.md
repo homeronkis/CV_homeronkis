@@ -45,7 +45,7 @@ Matrix-protocol chat product (formerly Pocketnet) · Remote · live at pocketnet
 - Direct & group chats, contact search across thousands of users, group admin, reply threads, OpenGraph link previews.
 - End-to-end encryption: Olm/Megolm key verification, device cross-signing, encrypted attachments.
 
-### Earlier experience · 2018 — 2021
+### Earlier experience · some projects ran in parallel · 2018 — 2021
 
 - **NEO DOC** · 2021 · Frontend Engineer, tech lead of the MVP. Booking service: calendar with slot availability, order forms. Vue.
 - **AZARA** · 2020 — 2021 · Frontend Developer. Crypto exchange front-end with a real-time order book over WebSocket. Vue, Nuxt.
