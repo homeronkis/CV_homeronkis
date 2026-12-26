@@ -3,301 +3,114 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Igor Kim — Senior Frontend Engineer</title>
+<title>Igor Kim, Senior Frontend Engineer</title>
+<meta name="description" content="Senior Frontend Engineer: React, TypeScript, Electron, WebRTC. 8 years in production. Remote, UTC+5.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  /* ── tokens ───────────────────────────────────────────────────────────── */
-  :root{
-    --bg:#f4f5f7; --card:#ffffff; --ink:#15181d; --soft:#474e57; --faint:#868e98;
-    --line:#e2e5ea; --rule:#c9cfd7; --accent:#2b4a6f; --accent-soft:#eef1f5;
-    --chip:#f2f4f7; --chip-ink:#3c454f;
-  }
-  html[data-theme="dark"]{
-    --bg:#0e1116; --card:#151a21; --ink:#e6eaef; --soft:#9aa3ae; --faint:#6b7480;
-    --line:#232a33; --rule:#333c47; --accent:#84a6cd; --accent-soft:#19202a;
-    --chip:#1a2028; --chip-ink:#c3cad3;
-  }
-
-  *{box-sizing:border-box;margin:0;padding:0}
-  body{background:var(--bg);color:var(--ink);
-    font-family:'Inter',-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-    font-size:14px;line-height:1.55;-webkit-font-smoothing:antialiased}
-  a{color:var(--accent);text-decoration:none}
-  a:hover{text-decoration:underline}
-
-  .sheet{max-width:900px;margin:28px auto;background:var(--card);
-    border:1px solid var(--line);border-radius:3px;overflow:hidden;
-    box-shadow:0 1px 2px rgba(21,24,29,.04),0 12px 32px -18px rgba(21,24,29,.18)}
-
-  /* ── masthead ─────────────────────────────────────────────────────────── */
-  header{position:relative;padding:38px 44px 26px;border-bottom:2px solid var(--ink)}
-  header::before{content:"CURRICULUM VITAE";position:absolute;top:18px;left:44px;
-    font-family:'JetBrains Mono',ui-monospace,monospace;font-size:10px;
-    letter-spacing:.22em;color:var(--faint)}
-  .name{margin-top:16px;font-size:38px;font-weight:650;letter-spacing:-.022em;color:var(--ink)}
-  .role{margin-top:7px;font-size:11.5px;font-weight:600;letter-spacing:.14em;
-    text-transform:uppercase;color:var(--accent)}
-  .meta{margin-top:14px;display:flex;flex-wrap:wrap;gap:5px 20px;
-    font-size:12.5px;color:var(--soft)}
-  .meta b{color:var(--ink);font-weight:600}
-  .avail{display:flex;align-items:baseline;gap:8px;margin-top:11px;
-    font-size:12.5px;color:var(--soft)}
-  .dot{flex:0 0 auto;width:6px;height:6px;border-radius:50%;background:#3f8f5e;
-    transform:translateY(-2px)}
-  .toggle{position:absolute;top:26px;right:30px;border:1px solid var(--line);
-    background:var(--bg);color:var(--soft);width:36px;height:34px;border-radius:3px;
-    cursor:pointer;font-size:12px;font-weight:600;font-family:'JetBrains Mono',monospace;
-    display:flex;align-items:center;justify-content:center;transition:.15s}
-  .toggle:hover{border-color:var(--rule);color:var(--ink)}
-  #langBtn{right:74px}
-
-  /* ── grid ─────────────────────────────────────────────────────────────── */
-  .grid{display:grid;grid-template-columns:256px 1fr}
-  aside{padding:30px 26px 34px;border-right:1px solid var(--line)}
-  main{padding:30px 34px 34px}
-  @media(max-width:780px){
-    .grid{grid-template-columns:1fr}
-    main{order:1}aside{order:2;border-right:none;border-top:1px solid var(--line)}
-    header,aside,main{padding-left:22px;padding-right:22px}
-    header::before{left:22px}
-    .name{font-size:31px}
-  }
-
-  h2{font-size:10.5px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;
-    color:var(--faint);padding-bottom:7px;margin:0 0 14px;border-bottom:1px solid var(--line)}
-  aside section{margin-bottom:26px}
-  aside section:last-child{margin-bottom:0}
-  main section{margin-bottom:30px}
-  main section:last-child{margin-bottom:0}
-
-  /* ── sidebar ──────────────────────────────────────────────────────────── */
-  .skillgrp{margin-bottom:15px}
-  .skillgrp:last-child{margin-bottom:0}
-  .skillgrp .t{font-size:10.5px;font-weight:600;letter-spacing:.07em;
-    text-transform:uppercase;color:var(--soft);margin-bottom:7px}
-  .chips{display:flex;flex-wrap:wrap;gap:5px}
-  .chip{background:var(--chip);color:var(--chip-ink);border:1px solid var(--line);
-    border-radius:3px;padding:3px 8px;font-size:11px;line-height:1.6;white-space:nowrap}
-  .contact a,.contact span{display:block;font-size:12.5px;color:var(--soft);
-    margin-bottom:7px;word-break:break-word}
-  .contact a:last-child,.contact span:last-child{margin-bottom:0}
-  .contact b{color:var(--ink);font-weight:600}
-
-  /* ── main ─────────────────────────────────────────────────────────────── */
-  .summary{font-size:13.5px;color:var(--soft)}
-  .summary p{margin-bottom:10px}
-  .summary p:last-child{margin-bottom:0}
-  .summary b{color:var(--ink);font-weight:600}
-
-  .job{padding:0 0 17px;margin-bottom:17px;border-bottom:1px solid var(--line)}
-  .job:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0}
-  .job-h{display:flex;justify-content:space-between;align-items:baseline;
-    gap:14px;flex-wrap:wrap}
-  .job-title{font-size:15px;font-weight:600;color:var(--ink)}
-  .job-title .co{color:var(--accent)}
-  .job-when{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;
-    color:var(--faint);font-variant-numeric:tabular-nums;white-space:nowrap}
-  .job-sub{font-size:12px;color:var(--soft);margin:4px 0 8px}
-  .stackline{font-size:11.5px;color:var(--faint);margin-bottom:9px}
-  .stackline b{color:var(--soft);font-weight:600}
-  ul.b{list-style:none;display:flex;flex-direction:column;gap:6px}
-  ul.b li{position:relative;padding-left:15px;font-size:13px;color:var(--soft)}
-  ul.b li::before{content:"";position:absolute;left:0;top:9px;width:6px;height:1px;
-    background:var(--rule)}
-
-  .niche{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-  @media(max-width:640px){.niche{grid-template-columns:1fr}}
-  .ncard{border:1px solid var(--line);border-radius:3px;padding:14px 15px;background:var(--bg)}
-  .ncard .nt{font-weight:600;font-size:13px;margin-bottom:5px;color:var(--ink)}
-  .ncard p{font-size:12.5px;color:var(--soft)}
-
-  footer{padding:16px 34px 22px;border-top:1px solid var(--line);
-    color:var(--faint);font-size:11.5px;text-align:center}
-
-  /* ── print ────────────────────────────────────────────────────────────── */
-  @media print{
-    :root,html[data-theme="dark"]{--bg:#fff;--card:#fff;--ink:#000;--soft:#222;
-      --faint:#555;--line:#ccc;--rule:#999;--accent:#1a3a5c;--chip:#fff;--chip-ink:#222}
-    body{background:#fff}
-    .sheet{box-shadow:none;border:none;margin:0;max-width:none}
-    .toggle{display:none}
-    @page{size:A4;margin:9mm}
-    .sheet{zoom:.8}
-    .grid{grid-template-columns:230px 1fr}
-    aside{order:0;border-right:1px solid var(--line);border-top:none}
-    main{order:1}
-    ul.b li{break-inside:avoid}
-  }
-  </style>
+:root{--bg:#fff;--head:#e8eef6;--ink:#12161c;--soft:#414a55;--line:#d5dbe3;--accent:#1c4f8f;--on:#fff}
+:root[data-theme=dark]{color-scheme:dark;--bg:#11151b;--head:#1a2330;--ink:#e9edf2;--soft:#aeb7c2;--line:#2d3643;--accent:#8db8ec;--on:#0e1a29}
+*{box-sizing:border-box;min-width:0;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Golos Text",-apple-system,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+a{color:var(--accent);text-underline-offset:3px;text-decoration-thickness:1px}
+img{display:block;width:100%;height:auto}
+.wrap{max-width:1120px;margin:0 auto;padding-inline:clamp(16px,4vw,32px)}
+.band{background:var(--head)}
+header .wrap{padding-block:16px 26px}
+nav{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.btn{font:inherit;font-size:14px;font-weight:500;line-height:1;min-height:44px;padding:0 14px;display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);cursor:pointer;text-decoration:none}
+.btn.main{background:var(--accent);border-color:var(--accent);color:var(--on)}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:20px 48px;align-items:end;margin-top:6px}
+h1{font-size:34px;line-height:1.1;font-weight:700;letter-spacing:-.01em}
+.role{font-size:22px;line-height:1.25;font-weight:600;margin-top:4px}
+.core{font-size:17px;font-weight:500;margin-top:4px}
+.meta{color:var(--soft);margin-top:8px}
+.links{display:flex;flex-wrap:wrap;gap:2px 18px;margin-top:6px}
+.links a{padding-block:4px}
+.live p{font-weight:600;margin-bottom:8px}
+.live div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.live a{font-size:14px;line-height:1.3;font-weight:500}
+.live img{border-radius:8px;margin-bottom:6px;aspect-ratio:16/9;object-fit:cover}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 268px;gap:0 56px;padding-block:28px 56px}
+section{margin-bottom:34px}
+h2{font-size:21px;line-height:1.25;font-weight:700;margin-bottom:14px}
+h3{font-size:17px;line-height:1.35;font-weight:600}
+.lead{font-size:17px}
+article{margin-bottom:24px}
+.jh{display:flex;justify-content:space-between;gap:2px 16px;flex-wrap:wrap;align-items:baseline}
+time{color:var(--soft);font-size:15px;white-space:nowrap}
+.sub{color:var(--soft);margin:4px 0 8px}
+ul{list-style:none;display:grid;gap:7px}
+article ul li{padding-left:18px;position:relative}
+article ul li::before{content:"";position:absolute;left:2px;top:.68em;width:5px;height:5px;border-radius:50%;background:var(--accent)}
+.stack{color:var(--soft);font-size:15px;margin-top:8px}
+.cards{display:grid;gap:22px}
+.card{display:grid;grid-template-columns:236px minmax(0,1fr);gap:20px;margin:0;align-items:start}
+.card img{border-radius:10px;border:1px solid var(--line);aspect-ratio:16/9;object-fit:cover}
+.url{color:var(--soft);font-size:15px;margin-bottom:4px}
+.card .stack{margin-top:4px}
+.more{margin-top:20px}
+.early{gap:14px}.early p{color:var(--soft)}
+aside h2{font-size:18px;margin-bottom:10px}
+aside{font-size:15px}
+dt{font-weight:600}dd{color:var(--soft);margin-bottom:12px}
+aside p{color:var(--soft)}aside p b{color:var(--ink);font-weight:600}
+.ru-only{display:none}html[lang=ru] .ru-only{display:block}
+@media(max-width:900px){.top,.grid{grid-template-columns:minmax(0,1fr)}.grid{padding-bottom:28px}.top{align-items:start}
+aside{border-top:1px solid var(--line);padding-top:26px}}
+@media(max-width:600px){nav{justify-content:flex-start}.btn{padding:0 12px}h1{font-size:30px;margin-top:8px}.role{font-size:20px}.card{grid-template-columns:minmax(0,1fr);gap:12px}.live p{margin-bottom:2px}.live div{display:flex;flex-wrap:wrap;gap:0 18px}.live a{font-size:16px;padding-block:6px}.live img{display:none}section{margin-bottom:30px}}
+@media print{nav,.live{display:none}}
+</style>
 </head>
 <body>
-<div class="sheet">
-  <header>
-    <button class="toggle" id="langBtn" title="Сменить язык / Switch language" aria-label="Switch language">RU</button>
-    <button class="toggle" id="themeBtn" title="Switch theme" aria-label="Switch theme">🌙</button>
-    <div class="name">Igor Kim</div>
-    <div class="role" data-ru="Senior Frontend-разработчик · React / TypeScript / Electron · разработка с ИИ-агентами">Senior Frontend Engineer · React / TypeScript / Electron · AI-agent-assisted development</div>
-    <div class="meta">
-      <span data-ru="<b>8 лет</b> · чаты, видеозвонки, real-time"><b>8 years</b> · chat, video calls, real-time UIs</span>
-      <span data-ru="📍 Астана, Казахстан · UTC+5">📍 Astana, Kazakhstan · UTC+5</span>
-      <span data-ru="🌐 Удалённо">🌐 Remote</span>
+<header class="band"><div class="wrap">
+  <nav><a class="btn main" id="pdf" href="igor-kim-cv-en.pdf" data-href-ru="igor-kim-cv-ru.pdf"><span data-ru="Скачать PDF">Download PDF</span></a><button class="btn" id="langBtn" type="button" aria-label="Switch language">Русский</button><button class="btn" id="themeBtn" type="button" aria-label="Switch theme" data-ru="Тёмная тема">Dark theme</button></nav>
+  <div class="top">
+    <div>
+      <h1 data-ru="Игорь Ким">Igor Kim</h1>
+      <p class="role" data-ru="Senior Frontend-разработчик">Senior Frontend Engineer</p>
+      <p class="core">React · TypeScript · Electron · WebRTC</p>
+      <p class="meta" data-ru="Казахстан, UTC+5 (МСК+2) · Удалённо · Полная занятость или контракт">Kazakhstan, UTC+5 · Remote · Full-time or contract</p>
+      <p class="links"><a href="mailto:homeronkis@gmail.com">homeronkis@gmail.com</a><a href="https://t.me/way1ks">Telegram @way1ks</a><a href="https://www.linkedin.com/in/igor-kim-45a3b817a/">LinkedIn</a><a href="https://github.com/homeronkis">GitHub</a></p>
     </div>
-    <div class="avail"><span class="dot"></span> <span data-ru="Рассматриваю предложения · удалённо, full-time / контракт · гражданство КР (ЕАЭС) — патент и разрешение на работу в РФ не нужны">Open to offers · remote, full-time / contract · Kyrgyz citizen (EAEU) — no work permit required in Russia</span></div>
-  </header>
-
-  <div class="grid">
-    <aside>
-      <section class="contact">
-        <h2 data-ru="Контакты">Contact</h2>
-        <a href="mailto:homeronkis@gmail.com"><b>✉</b> homeronkis@gmail.com</a>
-        <a href="https://www.linkedin.com/in/igor-kim-45a3b817a/"><b>in</b> linkedin.com/in/igor-kim</a>
-        <a href="https://github.com/homeronkis"><b>gh</b> github.com/homeronkis</a>
-        <a href="https://t.me/way1ks"><b>tg</b> @way1ks</a>
-      </section>
-
-      <section>
-        <h2 data-ru="Ключевой стек">Core stack</h2>
-        <div class="chips">
-          <span class="chip">React</span><span class="chip">TypeScript</span><span class="chip">Redux Toolkit</span>
-          <span class="chip">Electron</span><span class="chip">WebSocket</span><span class="chip">WebRTC</span>
-        </div>
-      </section>
-
-      <section>
-        <h2 data-ru="Навыки">Skills</h2>
-        <div class="skillgrp"><div class="t" data-ru="Производительность и чат">Performance &amp; chat</div><div class="chips">
-          <span class="chip">TanStack Virtual</span><span class="chip">react-window</span><span class="chip">Matrix JS SDK</span><span class="chip">E2E encryption</span>
-        </div></div>
-        <div class="skillgrp"><div class="t" data-ru="Тестирование / сборка">Testing / build</div><div class="chips">
-          <span class="chip">Jest</span><span class="chip">Playwright</span><span class="chip">Vitest</span><span class="chip">Vite</span><span class="chip">Webpack</span>
-        </div></div>
-        <div class="skillgrp"><div class="t" data-ru="В личных проектах">In personal projects</div><div class="chips">
-          <span class="chip">React 19</span><span class="chip">TanStack Query</span><span class="chip">FastAPI</span><span class="chip">Node.js</span><span class="chip">MCP</span><span class="chip">PWA</span>
-        </div></div>
-        <div class="skillgrp"><div class="t" data-ru="Ранее">Earlier</div><div class="chips">
-          <span class="chip">Vue / Nuxt</span><span class="chip">AngularJS</span>
-        </div></div>
-      </section>
-
-      <section>
-        <h2 data-ru="Языки">Languages</h2>
-        <div class="contact">
-          <span data-ru="<b>Русский</b> — родной"><b>Russian</b> — native</span>
-          <span data-ru="<b>Английский</b> — технический: чтение, письмо, async-переписка"><b>English</b> — technical: reading, writing, async chat</span>
-        </div>
-      </section>
-
-      <section>
-        <h2 data-ru="Образование">Education</h2>
-        <div class="contact">
-          <span data-ru="<b>Специалист-разработчик · Компьютерная инженерия</b>"><b>Developer specialist · Computer Engineering</b></span>
-          <span data-ru="Политехнический колледж, Международный университет Кыргызстана">Polytechnic College, International University of Kyrgyzstan</span>
-          <span>2015 — 2017</span>
-        </div>
-      </section>
-    </aside>
-
-    <main>
-      <section class="summary">
-        <h2 data-ru="О себе">Summary</h2>
-        <p data-ru="Senior Frontend-разработчик, <b>8 лет</b> в продакшене. Делаю сложные интерфейсы реального времени: <b>чаты, видеозвонки, биржевые стаканы</b>. Четыре с половиной года веду модуль чата в корпоративном клиенте с видеозвонками (веб и Electron). В разработке каждый день работаю с <b>ИИ-агентами</b> и сделал собственный MCP-сервер на 32 инструмента для них.">Senior frontend engineer with <b>8 years</b> in production, building complex real-time interfaces: <b>chat, video calls, exchange order books</b>. For four and a half years I have owned the chat module of a corporate communications client with video calling (web and Electron). I work with <b>AI coding agents</b> every day and built my own MCP server with 32 tools for them.</p>
-      </section>
-
-      <section>
-        <h2 data-ru="ИИ в разработке">AI in development</h2>
-        <ul class="b">
-          <li data-ru="Claude Code в ежедневной работе: веду задачи через несколько агентских сессий, сам проверяю сгенерированный код и покрываю его тестами.">Claude Code in daily work: I run tasks through several agent sessions, review the generated code myself and cover it with tests.</li>
-          <li data-ru="MCP-сервер на 32 инструмента для AI-агентов в личном проекте Heiks: 46 подключаемых приложений, 1000+ бэкенд-тестов, e2e на Playwright.">MCP server with 32 tools for AI agents in my own project Heiks: 46 pluggable apps, 1,000+ backend tests, Playwright e2e.</li>
-        </ul>
-      </section>
-
-      <section>
-        <h2 data-ru="Опыт">Experience</h2>
-
-        <div class="job">
-          <div class="job-h"><div class="job-title"><span data-ru="Senior Frontend-разработчик">Senior Frontend Engineer</span> — <span class="co">Redux Externals</span></div><div class="job-when" data-ru="2022 — н. в.">2022 — present</div></div>
-          <div class="job-sub" data-ru="Корпоративный клиент для коммуникаций с видеозвонками · удалённо · заказчик и продукт под NDA">Corporate communications client with video calling · Remote · client and product under NDA</div>
-          <div class="stackline"><span data-ru="<b>Стек:</b>"><b>Stack:</b></span> React, Redux Toolkit, TypeScript, Electron, WebSocket, WebRTC, TanStack Virtual, Jest, Playwright, MongoDB</div>
-          <ul class="b">
-            <li data-ru="<b>Производительность.</b> Перевёл список тредов на TanStack Virtual: скачки прокрутки уменьшились с 440 px до менее 0,4 px на тестовых каналах до 5000 тредов. Лента держит 10k+ сообщений в треде без лагов на слабых машинах."><b>Performance.</b> Moved the thread list to TanStack Virtual: scroll jumps dropped from 440 px to under 0.4 px on test channels with up to 5,000 threads. The feed holds 10k+ messages per thread without lag on low-end machines.</li>
-            <li data-ru="<b>Видеозвонки.</b> Повысил устойчивость WebRTC-встреч в веб-приложении на iOS: микрофон возвращается после блокировки экрана, соединение восстанавливается после работы в фоне."><b>Video calls.</b> Made WebRTC meetings more resilient in the iOS web app: the microphone comes back after screen lock, and the connection recovers after the app runs in the background.</li>
-            <li data-ru="<b>Electron.</b> Сделал отдельные окна чата: тред в своём окне, перетаскивание между мониторами, общее состояние во всех окнах через IPC."><b>Electron.</b> Built detached chat windows: a thread in its own window, dragging between monitors, shared state across all windows over IPC.</li>
-            <li data-ru="<b>Нагрузка на сервер.</b> Объединил отметки о прочтении: один запрос в секунду вместо одного на каждое сообщение."><b>Server load.</b> Batched read receipts: one request per second instead of one per message.</li>
-            <li data-ru="<b>Качество и релизы.</b> Поддерживаю регрессионный набор около 4000 тестов Jest, проверяю изменения в Chromium, Firefox, Electron и на iOS. Перед релизом разобрал 129 открытых задач, выделил блокирующие и определил порядок исправления."><b>Quality and releases.</b> Maintain a regression suite of about 4,000 Jest tests and verify changes in Chromium, Firefox, Electron and on iOS. Before a release, triaged 129 open issues, picked out the blockers and set the fix order.</li>
-          </ul>
-        </div>
-
-        <div class="job">
-          <div class="job-h"><div class="job-title"><span data-ru="Frontend-разработчик, лид по чату">Frontend Developer, Chat Lead</span> — <span class="co">Bastyon</span></div><div class="job-when">2020 — 2021</div></div>
-          <div class="job-sub" data-ru="Чат-продукт на протоколе Matrix (ранее Pocketnet) · удалённо · pocketnet.app">Matrix-protocol chat product (formerly Pocketnet) · Remote · live at pocketnet.app</div>
-          <div class="stackline"><span data-ru="<b>Стек:</b>"><b>Stack:</b></span> Vue.js, Matrix JS SDK, Synapse, Olm/Megolm E2E, Docker</div>
-          <ul class="b">
-            <li data-ru="Построил весь чат-продукт на Matrix с нуля — полгода в одиночку, затем вёл одного разработчика на полной занятости.">Built the whole Matrix chat product from scratch: six months alone, then led one full-time engineer.</li>
-            <li data-ru="Личные и групповые чаты, поиск контактов среди тысяч пользователей, админка групп, треды ответов, OpenGraph-превью ссылок.">Direct &amp; group chats, contact search across thousands of users, group admin, reply threads, OpenGraph link previews.</li>
-            <li data-ru="Сквозное шифрование: верификация ключей Olm/Megolm, кросс-подпись устройств, шифрованные вложения.">End-to-end encryption: Olm/Megolm key verification, device cross-signing, encrypted attachments.</li>
-          </ul>
-        </div>
-
-        <div class="job">
-          <div class="job-h"><div class="job-title" data-ru="Ранний опыт · AZARA и NEO DOC шли параллельно с Bastyon">Earlier experience · AZARA and NEO DOC ran in parallel with Bastyon</div><div class="job-when">2018 — 2021</div></div>
-          <ul class="b">
-            <li data-ru="<b>NEO DOC</b> · 2021 · Frontend-инженер, тех-лид MVP. Сервис бронирования: календарь с доступностью слотов, формы заказа. Vue."><b>NEO DOC</b> · 2021 · Frontend Engineer, MVP tech lead. Booking service: availability calendar, order forms. Vue.</li>
-            <li data-ru="<b>AZARA</b> · 2020 — 2021 · Frontend-разработчик. Фронтенд криптобиржи с биржевым стаканом в реальном времени по WebSocket. Vue, Nuxt."><b>AZARA</b> · 2020 — 2021 · Frontend Developer. Crypto exchange frontend with a real-time order book over WebSocket. Vue, Nuxt.</li>
-            <li data-ru="<b>BoxExchanger</b> · 2019 — 2020 · Frontend-разработчик, единственный на продукте. Обменный сервис: маркетинговый сайт, торговое демо и админ-панель с нуля. Vue, Nuxt."><b>BoxExchanger</b> · 2019 — 2020 · Sole frontend developer. Exchange service: marketing site, trading demo and admin panel from scratch. Vue, Nuxt.</li>
-            <li data-ru="<b>OptDyn / Subutai</b> · 2018 — 2019 · Frontend-разработчик. P2P-облачная платформа: интерфейсы маркетплейса и бэкапов контейнеров, генерация PGP-ключей в браузерном расширении, 3D-глобус сети на Three.js. AngularJS."><b>OptDyn / Subutai</b> · 2018 — 2019 · Frontend Developer. P2P cloud platform: marketplace and container backup UIs, PGP key generation in a browser extension, a 3D network globe in Three.js. AngularJS.</li>
-          </ul>
-        </div>
-      </section>
-
-      <section>
-        <h2 data-ru="Личные проекты">Personal projects</h2>
-
-        <div class="job">
-          <ul class="b">
-            <li data-ru="<b>«Дежурный инженер»</b> · 2026 · <a href='https://duty.heiks.uk' target='_blank' rel='noopener'>duty.heiks.uk</a> · симулятор ночной смены бэкенд-инженера: TypeScript, PixiJS, запуск Go и Python в браузере."><b>Duty Engineer</b> · 2026 · <a href='https://duty.heiks.uk' target='_blank' rel='noopener'>duty.heiks.uk</a> · a backend on-call night shift simulator: TypeScript, PixiJS, Go and Python running in the browser.</li>
-            <li data-ru="<b>Front2Back</b> · 2026 · <a href='https://f2b.heiks.uk' target='_blank' rel='noopener'>f2b.heiks.uk</a> · учебная платформа: React 19, FastAPI, PostgreSQL, редактор кода с автопроверкой заданий."><b>Front2Back</b> · 2026 · <a href='https://f2b.heiks.uk' target='_blank' rel='noopener'>f2b.heiks.uk</a> · learning platform: React 19, FastAPI, PostgreSQL, code editor with automated task checks.</li>
-            <li data-ru="<b>«Тыковка»</b> · 2026 · <a href='https://kids.heiks.uk' target='_blank' rel='noopener'>kids.heiks.uk</a> · офлайн-приложение (PWA) для малышей: 60+ мини-игр, автотесты проходят их до конца."><b>Tykovka</b> · 2026 · <a href='https://kids.heiks.uk' target='_blank' rel='noopener'>kids.heiks.uk</a> · offline-first PWA for toddlers (in Russian): 60+ mini games, automated tests play them through to the end.</li>
-          </ul>
-        </div>
-      </section>
-
-    </main>
+    <div class="live"><p data-ru="Мои проекты, можно открыть">My projects, live</p><div><a href="https://f2b.heiks.uk" target="_blank" rel="noopener"><img src="img/front2back.jpg" alt="" width="800" height="450"><span>Front2Back</span></a><a href="https://duty.heiks.uk" target="_blank" rel="noopener"><img src="img/duty.jpg" alt="" width="800" height="450"><span data-ru="«Дежурный инженер»">Duty Engineer</span></a><a href="https://kids.heiks.uk" target="_blank" rel="noopener"><img src="img/tykovka.jpg" alt="" width="800" height="450"><span data-ru="«Тыковка»">Tykovka</span></a></div></div>
   </div>
-
-  <footer data-ru="Игорь Ким · Senior Frontend-разработчик · homeronkis@gmail.com · рассматриваю предложения · удалённо, UTC+5 (MSK+2)">Igor Kim · Senior Frontend Engineer · homeronkis@gmail.com · open to offers · remote, UTC+5 (MSK+2)</footer>
+</div></header>
+<div class="wrap grid">
+<main>
+  <section><p class="lead" data-ru="Во фронтенде &lt;b&gt;8 лет&lt;/b&gt;, последние &lt;b&gt;4,5 года на React и TypeScript&lt;/b&gt;. Веду модуль чата в корпоративном клиенте с видеозвонками, в вебе и в Electron. До этого с нуля построил чат со сквозным шифрованием на Matrix и вёл на нём второго разработчика."><b>8 years</b> in frontend, the last <b>4.5 on React and TypeScript</b>. I own the chat module of a corporate communications client with video calls, on the web and in Electron. Before that I built an end-to-end encrypted Matrix chat from scratch and led a developer on it.</p></section>
+  <section><h2 data-ru="Опыт">Experience</h2><article><div class="jh"><h3><span data-ru="Senior Frontend-разработчик">Senior Frontend Engineer</span> · Redux Externals</h3><time data-ru="март 2022 – сейчас">Mar 2022 – present</time></div><p class="sub" data-ru="Корпоративный клиент для общения с видеозвонками, веб и Electron. Веду модуль чата. Удалённо, заказчик и продукт под NDA.">Corporate communications client with video calls, web and Electron. I own the chat module. Remote, client and product under NDA.</p><ul><li data-ru="&lt;b&gt;Длинные списки.&lt;/b&gt; Перевёл список тредов на TanStack Virtual: скачки прокрутки уменьшились с 440 px до менее 0,4 px на тестовых каналах до 5000 тредов. Лента держит 10k+ сообщений в треде."><b>Long lists.</b> Moved the thread list to TanStack Virtual: scroll jumps went from 440 px to under 0.4 px on test channels with up to 5,000 threads. The feed holds 10k+ messages per thread.</li><li data-ru="&lt;b&gt;Electron.&lt;/b&gt; Сделал отдельные окна чата: тред в своём окне, перетаскивание между мониторами, общее состояние во всех окнах через IPC."><b>Electron.</b> Built detached chat windows: a thread in its own window, dragging between monitors, state shared across all windows over IPC.</li><li data-ru="&lt;b&gt;Видеозвонки.&lt;/b&gt; Повысил устойчивость WebRTC-встреч в веб-приложении на iOS: микрофон возвращается после блокировки экрана, соединение восстанавливается после работы в фоне."><b>Video calls.</b> Made WebRTC meetings more resilient in the iOS web app: the microphone comes back after screen lock, the connection recovers after the app has been in the background.</li><li data-ru="&lt;b&gt;Нагрузка на сервер.&lt;/b&gt; Объединил отметки о прочтении: один запрос в секунду вместо одного на каждое сообщение."><b>Server load.</b> Batched read receipts: one request per second instead of one per message.</li><li data-ru="&lt;b&gt;Качество.&lt;/b&gt; Поддерживаю регрессионный набор около 4000 тестов Jest, проверяю изменения в Chromium, Firefox, Electron и на iOS."><b>Quality.</b> Maintain a regression suite of about 4,000 Jest tests and verify changes in Chromium, Firefox, Electron and on iOS.</li></ul><p class="stack">React, TypeScript, Redux Toolkit, Electron, WebSocket, WebRTC, TanStack Virtual, Jest, Playwright</p></article><article><div class="jh"><h3><span data-ru="Frontend-разработчик, лид по чату">Frontend Developer, Chat Lead</span> · Bastyon</h3><time data-ru="сент. 2020 – нояб. 2021">Sep 2020 – Nov 2021</time></div><p class="sub" data-ru="Чат-продукт на протоколе Matrix (ранее Pocketnet), работает на pocketnet.app. Удалённо.">Chat product on the Matrix protocol (formerly Pocketnet), live at pocketnet.app. Remote.</p><ul><li data-ru="Построил весь чат с нуля: полгода в одиночку, затем вёл одного разработчика на полной занятости.">Built the whole chat from scratch: six months alone, then led one full-time engineer.</li><li data-ru="Сквозное шифрование: верификация ключей Olm/Megolm, кросс-подпись устройств, шифрованные вложения.">End-to-end encryption: Olm/Megolm key verification, device cross-signing, encrypted attachments.</li><li data-ru="Личные и групповые чаты, треды ответов, админка групп, поиск контактов среди тысяч пользователей.">Direct and group chats, reply threads, group admin, contact search across thousands of users.</li></ul><p class="stack">Vue.js, Matrix JS SDK, Synapse, Olm/Megolm, Docker</p></article></section>
+  <section id="projects"><h2 data-ru="Мои проекты, можно открыть">My projects, live</h2><div class="cards"><article class="card"><a class="pic" href="https://f2b.heiks.uk" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="img/front2back.jpg" alt="" width="800" height="450" loading="lazy"></a><div><h3><a href="https://f2b.heiks.uk" target="_blank" rel="noopener"><span>Front2Back</span></a></h3><p class="url">f2b.heiks.uk</p><p data-ru="Учебная платформа, которая ведёт фронтендера в бэкенд. Сделал редактор кода с проверкой каждого решения тестами, 158 уроков и 74 задачи. Первая задача открывается без регистрации.">Learning platform that takes frontend developers into backend. I built a code editor that runs every solution against tests, 158 lessons and 74 tasks. The first task opens with no sign-up. In Russian.</p><p class=stack>React 19, FastAPI, PostgreSQL</p></div></article><article class="card"><a class="pic" href="https://duty.heiks.uk" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="img/duty.jpg" alt="" width="800" height="450" loading="lazy"></a><div><h3><a href="https://duty.heiks.uk" target="_blank" rel="noopener"><span data-ru="«Дежурный инженер»">Duty Engineer</span></a></h3><p class="url">duty.heiks.uk</p><p data-ru="Браузерный симулятор ночной смены бэкенд-инженера: база падает, нужно удержать сервис. Живая схема серверов и нагрузки на PixiJS, код игрока на Go и Python запускается в браузере.">Browser simulator of a backend on-call night: the database goes down and you keep the service alive. Live diagram of servers and load on PixiJS, the player's Go and Python code runs in the browser. In Russian.</p><p class=stack>TypeScript, PixiJS</p></div></article><article class="card"><a class="pic" href="https://kids.heiks.uk" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="img/tykovka.jpg" alt="" width="800" height="450" loading="lazy"></a><div><h3><a href="https://kids.heiks.uk" target="_blank" rel="noopener"><span data-ru="«Тыковка»">Tykovka</span></a></h3><p class="url">kids.heiks.uk</p><p data-ru="Офлайн-приложение (PWA) для малышей: 60+ мини-игр, без рекламы и регистрации. Автотесты проходят игры до конца.">Offline-first PWA for toddlers: 60+ mini games, no ads, no sign-up. Automated tests play the games through to the end. In Russian.</p></div></article></div><p class="more" data-ru="&lt;b&gt;Heiks&lt;/b&gt;, свой проект: MCP-сервер на 32 инструмента для ИИ-агентов, 46 подключаемых приложений, 1000+ бэкенд-тестов, e2e на Playwright."><b>Heiks</b>, my own project: an MCP server that gives AI agents 32 tools, 46 pluggable apps, 1,000+ backend tests, Playwright e2e.</p></section>
+  <section><h2 data-ru="Ранний опыт">Earlier roles</h2><p class="sub" data-ru="AZARA и NEO DOC шли параллельно с Bastyon.">AZARA and NEO DOC ran alongside Bastyon.</p><ul class="early"><li><div class="jh"><b>NEO DOC</b><time>2021</time></div><p><span data-ru="Frontend-инженер, техлид MVP">Frontend Engineer, MVP tech lead</span>. <span data-ru="Сервис бронирования: календарь свободных слотов, формы заказа. Vue.">Booking service: availability calendar, order forms. Vue.</span></p></li><li><div class="jh"><b>AZARA</b><time>2020 – 2021</time></div><p><span data-ru="Frontend-разработчик">Frontend Developer</span>. <span data-ru="Криптобиржа со стаканом в реальном времени по WebSocket. Vue, Nuxt.">Crypto exchange with a real-time order book over WebSocket. Vue, Nuxt.</span></p></li><li><div class="jh"><b>BoxExchanger</b><time>2019 – 2020</time></div><p><span data-ru="Единственный фронтенд-разработчик">Sole frontend developer</span>. <span data-ru="Обменный сервис с нуля: маркетинговый сайт, торговое демо, админ-панель. Vue, Nuxt.">Exchange service from scratch: marketing site, trading demo, admin panel. Vue, Nuxt.</span></p></li><li><div class="jh"><b>OptDyn / Subutai</b><time>2018 – 2019</time></div><p><span data-ru="Frontend-разработчик">Frontend Developer</span>. <span data-ru="P2P-облако: интерфейсы маркетплейса и бэкапов контейнеров, PGP-ключи в браузерном расширении, 3D-глобус сети на Three.js. AngularJS.">P2P cloud platform: marketplace and container backup UIs, PGP keys in a browser extension, 3D network globe in Three.js. AngularJS.</span></p></li></ul></section>
+</main>
+<aside>
+  <section><h2 data-ru="Навыки">Skills</h2><dl><dt><span data-ru="Основное">Core</span></dt><dd><span>React, TypeScript, Redux Toolkit, Electron, WebRTC, WebSocket</span></dd><dt><span data-ru="Чат и длинные списки">Chat and long lists</span></dt><dd><span data-ru="TanStack Virtual, react-window, Matrix JS SDK, сквозное шифрование">TanStack Virtual, react-window, Matrix JS SDK, E2E encryption</span></dd><dt><span data-ru="Тесты и сборка">Testing and build</span></dt><dd><span>Jest, Playwright, Vitest, Vite, Webpack</span></dd><dt><span data-ru="В своих проектах">In my own projects</span></dt><dd><span>TanStack Query, FastAPI, PostgreSQL, Node.js, PixiJS, PWA, MCP</span></dd><dt><span data-ru="Раньше">Earlier</span></dt><dd><span>Vue, Nuxt, AngularJS, Three.js</span></dd><dt><span data-ru="ИИ-инструменты">AI tools</span></dt><dd><span data-ru="Claude Code в ежедневной работе: сгенерированный код проверяю сам и покрываю тестами">Claude Code in daily work: I review the generated code myself and cover it with tests</span></dd></dl></section>
+  <section><h2 data-ru="Языки">Languages</h2><p><b data-ru="Русский">Russian</b>, <span data-ru="родной">native</span></p><p><b data-ru="Английский">English</b>, <span data-ru="B1, средний">B1, intermediate</span></p></section>
+  <section><h2 data-ru="Образование">Education</h2><p data-ru="Политехнический колледж, Международный университет Кыргызстана. Специалист-разработчик, компьютерная инженерия, 2015 – 2017">Polytechnic College, International University of Kyrgyzstan. Developer specialist, Computer Engineering, 2015 – 2017</p></section>
+  <section class="ru-only"><h2 data-ru="Работа в РФ">Work permit</h2><p>Гражданство Кыргызстана (ЕАЭС): патент и разрешение на работу в РФ не нужны</p></section>
+</aside>
 </div>
-
 <script>
-  (function(){
-    var root = document.documentElement;
-
-    // тема (как было)
-    var themeBtn = document.getElementById('themeBtn');
-    function setTheme(t){ root.setAttribute('data-theme', t); themeBtn.textContent = t === 'dark' ? '☀️' : '🌙'; }
-    themeBtn.addEventListener('click', function(){
-      setTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
-    });
-
-    // язык EN⇄RU на лету: английский — исходный текст элемента (снимаем в data-en),
-    // русский — в data-ru. По клику меняем innerHTML всех помеченных элементов.
-    var langBtn = document.getElementById('langBtn');
-    var nodes = document.querySelectorAll('[data-ru]');
-    nodes.forEach(function(el){ el.setAttribute('data-en', el.innerHTML); });
-    function setLang(l){
-      nodes.forEach(function(el){
-        var v = el.getAttribute('data-' + l);
-        if (v !== null) el.innerHTML = v;
-      });
-      root.setAttribute('lang', l);
-      langBtn.textContent = (l === 'ru') ? 'EN' : 'RU';
-    }
-    langBtn.addEventListener('click', function(){
-      setLang(root.getAttribute('lang') === 'ru' ? 'en' : 'ru');
-    });
-    if (new URLSearchParams(location.search).get('lang') === 'ru') setLang('ru');
-  })();
+{
+  const root = document.documentElement, $ = id => document.getElementById(id), preview = false;
+  const nodes = document.querySelectorAll('[data-ru]');
+  nodes.forEach(el => { el.dataset.en = el.innerHTML; });
+  const names = { en: ['Dark theme', 'Light theme'], ru: ['Тёмная тема', 'Светлая тема'] };
+  const paintTheme = () => { $('themeBtn').textContent = names[root.lang][root.dataset.theme === 'dark' ? 1 : 0]; };
+  const setLang = l => {
+    nodes.forEach(el => { el.innerHTML = el.dataset[l]; });
+    root.lang = l;
+    $('langBtn').textContent = l === 'ru' ? 'English' : 'Русский';
+    if (!preview) $('pdf').href = 'igor-kim-cv-' + l + '.pdf';
+    paintTheme();
+  };
+  $('langBtn').onclick = () => setLang(root.lang === 'ru' ? 'en' : 'ru');
+  $('themeBtn').onclick = () => { root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark'; paintTheme(); };
+  if (preview) $('pdf').onclick = () => { $('pdf').textContent = 'PDF заработает на сайте'; };
+  setLang(preview || new URLSearchParams(location.search).get('lang') === 'ru' ? 'ru' : 'en');
+}
 </script>
 </body>
 </html>
