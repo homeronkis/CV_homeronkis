@@ -7,109 +7,227 @@
 <meta name="description" content="Senior Frontend Engineer: React, TypeScript, Electron, WebRTC. 8 years in production. Remote, UTC+5.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#fff;--head:#e8eef6;--ink:#12161c;--soft:#414a55;--line:#d5dbe3;--accent:#1c4f8f;--on:#fff}
-:root[data-theme=dark]{color-scheme:dark;--bg:#11151b;--head:#1a2330;--ink:#e9edf2;--soft:#aeb7c2;--line:#2d3643;--accent:#8db8ec;--on:#0e1a29}
+:root{color-scheme:light;--bg:#fff;--ink:#1b1a19;--soft:#5f5b57;--line:#e3e0dc;--panel:#f6f5f3;--win:#fff;--acc:#c8401a;--onacc:#fff}
+:root[data-theme=dark]{color-scheme:dark;--bg:#141312;--ink:#f0eeeb;--soft:#a8a39d;--line:#34312e;--panel:#1e1c1a;--win:#141312;--acc:#ff8b63;--onacc:#2a0f05}
 *{box-sizing:border-box;min-width:0;margin:0;padding:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.55 "Golos Text",-apple-system,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
-a{color:var(--accent);text-underline-offset:3px;text-decoration-thickness:1px}
+a{color:var(--acc);text-underline-offset:3px;text-decoration-thickness:1px}
 img{display:block;width:100%;height:auto}
-.wrap{max-width:1120px;margin:0 auto;padding-inline:clamp(16px,4vw,32px)}
-.band{background:var(--head)}
-header .wrap{padding-block:16px 26px}
-nav{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
-.btn{font:inherit;font-size:14px;font-weight:500;line-height:1;min-height:44px;padding:0 14px;display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);cursor:pointer;text-decoration:none}
-.btn.main{background:var(--accent);border-color:var(--accent);color:var(--on)}
-.btn:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:20px 48px;align-items:end;margin-top:6px}
-h1{font-size:34px;line-height:1.1;font-weight:700;letter-spacing:-.01em}
-.role{font-size:22px;line-height:1.25;font-weight:600;margin-top:4px}
-.core{font-size:17px;font-weight:500;margin-top:4px}
-.meta{color:var(--soft);margin-top:8px}
-.links{display:flex;flex-wrap:wrap;gap:2px 18px;margin-top:6px}
-.links a{padding-block:4px}
-.live p{font-weight:600;margin-bottom:8px}
-.live div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.live a{font-size:14px;line-height:1.3;font-weight:500}
-.live img{border-radius:8px;margin-bottom:6px;aspect-ratio:16/9;object-fit:cover}
-.grid{display:grid;grid-template-columns:minmax(0,1fr) 268px;gap:0 56px;padding-block:28px 56px}
-section{margin-bottom:34px}
-h2{font-size:21px;line-height:1.25;font-weight:700;margin-bottom:14px}
-h3{font-size:17px;line-height:1.35;font-weight:600}
-.lead{font-size:17px}
-article{margin-bottom:24px}
-.jh{display:flex;justify-content:space-between;gap:2px 16px;flex-wrap:wrap;align-items:baseline}
-time{color:var(--soft);font-size:15px;white-space:nowrap}
-.sub{color:var(--soft);margin:4px 0 8px}
-ul{list-style:none;display:grid;gap:7px}
-article ul li{padding-left:18px;position:relative}
-article ul li::before{content:"";position:absolute;left:2px;top:.68em;width:5px;height:5px;border-radius:50%;background:var(--accent)}
-.stack{color:var(--soft);font-size:15px;margin-top:8px}
-.cards{display:grid;gap:22px}
-.card{display:grid;grid-template-columns:236px minmax(0,1fr);gap:20px;margin:0;align-items:start}
-.card img{border-radius:10px;border:1px solid var(--line);aspect-ratio:16/9;object-fit:cover}
-.url{color:var(--soft);font-size:15px;margin-bottom:4px}
-.card .stack{margin-top:4px}
-.more{margin-top:20px}
-.early{gap:14px}.early p{color:var(--soft)}
-aside h2{font-size:18px;margin-bottom:10px}
-aside{font-size:15px}
-dt{font-weight:600}dd{color:var(--soft);margin-bottom:12px}
-aside p{color:var(--soft)}aside p b{color:var(--ink);font-weight:600}
-.ru-only{display:none}html[lang=ru] .ru-only{display:block}
-@media(max-width:900px){.top,.grid{grid-template-columns:minmax(0,1fr)}.grid{padding-bottom:28px}.top{align-items:start}
-aside{border-top:1px solid var(--line);padding-top:26px}}
-@media(max-width:600px){nav{justify-content:flex-start}.btn{padding:0 12px}h1{font-size:30px;margin-top:8px}.role{font-size:20px}.card{grid-template-columns:minmax(0,1fr);gap:12px}.live p{margin-bottom:2px}.live div{display:flex;flex-wrap:wrap;gap:0 18px}.live a{font-size:16px;padding-block:6px}.live img{display:none}section{margin-bottom:30px}}
-@media print{nav,.live{display:none}}
+button,input{font:inherit;color:inherit}
+ul{list-style:none}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.w{width:min(1080px,100% - 40px);margin-inline:auto}
+.bar{display:flex;gap:8px;justify-content:flex-end;padding-top:16px}
+.btn{min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:none;font-size:15px;line-height:1;display:inline-flex;align-items:center;cursor:pointer;text-decoration:none;color:var(--ink)}
+.btn.fill{background:var(--acc);border-color:var(--acc);color:var(--onacc);font-weight:600}
+
+header{padding-bottom:64px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 440px;gap:32px 64px;align-items:center;margin-top:28px}
+h1{font-size:56px;line-height:1.05;font-weight:700;letter-spacing:-.025em}
+.role{font-size:24px;line-height:1.25;font-weight:600;margin-top:10px}
+.core{font-size:18px;margin-top:4px}
+.sum{margin-top:18px;max-width:34em}
+.meta{margin-top:14px;color:var(--soft)}
+.links{display:flex;flex-wrap:wrap;gap:0 22px;margin-top:10px}
+.links a{padding-block:10px}
+.short{display:none}
+.mine{margin-top:2px;color:var(--soft)}.mine a{display:inline-block;padding-block:9px;margin-right:8px}
+.try{display:none}
+
+.win{background:var(--win);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+#chat{height:400px}
+.tb{flex:none;min-height:44px;padding:0 14px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line);font-size:14px;color:var(--soft)}
+#feed{flex:1;overflow-y:auto;position:relative}
+#feed>div{position:relative}
+.m{position:absolute;left:0;right:0;top:0;padding:5px 14px;font-size:15px;line-height:1.35;contain:layout paint}
+.m p{display:inline-block;max-width:88%;background:var(--panel);border-radius:4px 12px 12px 12px;padding:7px 12px}
+.m small{display:block;font-size:13px;color:var(--soft);margin-bottom:1px}
+.m.me{text-align:right}.m.me p{text-align:left;background:var(--acc);color:var(--onacc);border-radius:12px 4px 12px 12px}.m.me small{color:inherit;opacity:.9}
+.stat{flex:none;display:flex;gap:12px;align-items:center;justify-content:space-between;padding:4px 14px;font-size:14px;color:var(--soft);border-top:1px solid var(--line)}
+.stat b{font-weight:400;font-variant-numeric:tabular-nums}
+.stat button{border:0;background:none;color:var(--acc);min-height:36px;cursor:pointer;white-space:nowrap}
+.say{flex:none;display:flex;gap:8px;padding:4px 10px 10px}
+.say input,.inp{flex:1;width:100%;min-height:44px;font-size:16px;border:1px solid var(--line);border-radius:8px;padding:0 12px;background:var(--bg)}
+.say button{flex:none;width:44px;border:1px solid var(--line);border-radius:8px;background:none;color:var(--acc);font-size:18px;cursor:pointer}
+
+section{padding-block:44px;border-top:1px solid var(--line)}
+section[id]{scroll-margin-top:8px}
+h2{font-size:26px;line-height:1.25;font-weight:700;letter-spacing:-.01em;margin-bottom:24px}
+h3{font-size:18px;line-height:1.35;font-weight:600}
+.row{display:grid;grid-template-columns:200px minmax(0,1fr);gap:4px 40px}
+.job+.job{margin-top:48px}
+.job h4{font-size:18px;line-height:1.35;font-weight:600}
+time{display:block;color:var(--soft);font-size:15px;white-space:nowrap}
+.sub{color:var(--soft)}
+.job .sub{margin:4px 0 14px}
+.pts{display:grid;gap:9px}
+.pts li{padding-left:18px;position:relative}
+.pts li::before{content:"";position:absolute;left:1px;top:.68em;width:5px;height:5px;border-radius:50%;background:var(--soft)}
+.pts i{font-style:normal;color:var(--soft)}
+b{font-weight:600}
+.st{color:var(--soft);font-size:15px;margin-top:12px}
+.demo{background:var(--panel);border-radius:12px;padding:20px;margin-top:26px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:16px 28px}
+.demo h4{font-size:16px}
+.cap{font-size:15px;line-height:1.5;color:var(--soft);margin:6px 0 16px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.two span{display:block;font-size:14px;line-height:1.3;color:var(--soft)}
+.two output{display:block;font-size:16px;font-weight:600;font-variant-numeric:tabular-nums}
+.good{color:var(--acc)}
+.fw{position:relative;margin:6px 0}
+.fw::after{content:"";position:absolute;left:4px;right:4px;top:31px;height:52px;border:1.5px dashed var(--soft);border-radius:9px;pointer-events:none}
+.fd{height:176px;overflow:hidden;overflow-anchor:none;background:var(--win);border:1px solid var(--line);border-radius:8px;padding:0 8px}
+.fd div{border-radius:6px;background:var(--panel);margin:7px 0}
+.fd .mk{background:var(--acc);color:var(--onacc);font-weight:600;font-size:14px;line-height:1.2;display:grid;place-items:center;text-align:center;height:44px;padding:0 4px}
+.act{min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-size:15px;cursor:pointer}
+
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.card img{border-radius:8px;border:1px solid var(--line);aspect-ratio:16/9;object-fit:cover;margin-bottom:12px}
+.card p{font-size:16px;line-height:1.5;margin-top:4px}
+.card .st{margin-top:6px;font-size:15px}
+.more{margin-top:26px}
+.par{margin:-10px 0 18px}
+.old,dl{display:grid;gap:16px}
+dl{gap:10px}
+.old p{color:var(--soft)}
+dt{color:var(--soft)}
+.ru-only{display:none!important}html[lang=ru] .ru-only{display:grid!important}
+footer{border-top:1px solid var(--line);padding-block:28px 48px}
+footer .links{margin:0}
+@media(max-width:960px){.hero{grid-template-columns:minmax(0,1fr)}#chat{max-width:560px}}
+@media(max-width:640px){
+ .bar{padding-top:12px}#pdf{margin-right:auto}
+ header{padding-bottom:40px}.hero{margin-top:24px;gap:26px}
+ h1{font-size:44px}.role{font-size:min(5.7vw,23px);white-space:nowrap}.core{font-size:min(4.4vw,17px)}
+ .hero .links{justify-content:space-between;gap:0 12px;max-width:340px}.hero .full{display:none}.hero .short{display:inline}
+ #chat{height:360px}.names{display:block;font-size:min(3.75vw,15px);line-height:1.4;margin-top:-6px;white-space:nowrap}
+ section{padding-block:36px}
+ .row,.demo,.cards{grid-template-columns:minmax(0,1fr)}.cards{gap:32px}.demo{padding:16px}.say1{display:contents}.cap{margin:-10px 0 0}.act{order:3;justify-self:start}
+ .co{display:flex;flex-wrap:wrap;gap:0 16px;justify-content:space-between;align-items:baseline}.row dt{margin-top:6px}
+ .try{display:flex;width:100%;justify-content:space-between;margin-top:18px}#chat:not(.open){display:none}
+ h2{margin-bottom:18px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{.bar,#chat,.demo,.try{display:none}}
 </style>
 </head>
 <body>
-<header class="band"><div class="wrap">
-  <nav><a class="btn main" id="pdf" href="igor-kim-cv-en.pdf" data-href-ru="igor-kim-cv-ru.pdf"><span data-ru="Скачать PDF">Download PDF</span></a><button class="btn" id="langBtn" type="button" aria-label="Switch language">Русский</button><button class="btn" id="themeBtn" type="button" aria-label="Switch theme" data-ru="Тёмная тема">Dark theme</button></nav>
-  <div class="top">
+<header class="w">
+  <nav class="bar"><a class="btn fill" id="pdf" href="igor-kim-cv-en.pdf"><span data-ru="Скачать PDF">Download PDF</span></a><button class="btn" id="langBtn" type="button" aria-label="Русский / English">RU</button><button class="btn" id="themeBtn" type="button">Dark</button></nav>
+  <div class="hero">
     <div>
       <h1 data-ru="Игорь Ким">Igor Kim</h1>
       <p class="role" data-ru="Senior Frontend-разработчик">Senior Frontend Engineer</p>
       <p class="core">React · TypeScript · Electron · WebRTC</p>
+      <p class="sum" data-ru="Во фронтенде &lt;b&gt;8 лет&lt;/b&gt;, последние &lt;b&gt;4,5 года на React и TypeScript&lt;/b&gt;. Сейчас в Redux Externals веду модуль чата в корпоративном клиенте с видеозвонками, в вебе и в Electron. До этого с нуля построил чат со сквозным шифрованием на Matrix и вёл на нём второго разработчика."><b>8 years</b> in frontend, the last <b>4.5 on React and TypeScript</b>. At Redux Externals I own the chat module of a corporate communications client with video calls, on the web and in Electron. Before that I built an end-to-end encrypted Matrix chat from scratch and led a developer on it.</p>
       <p class="meta" data-ru="Казахстан, UTC+5 (МСК+2) · Удалённо · Полная занятость или контракт">Kazakhstan, UTC+5 · Remote · Full-time or contract</p>
-      <p class="links"><a href="mailto:homeronkis@gmail.com">homeronkis@gmail.com</a><a href="https://t.me/way1ks">Telegram @way1ks</a><a href="https://www.linkedin.com/in/igor-kim-45a3b817a/">LinkedIn</a><a href="https://github.com/homeronkis">GitHub</a></p>
+      <p class="links"><a href="mailto:homeronkis@gmail.com"><span class="full">homeronkis@gmail.com</span><span class="short" data-ru="Почта">Email</span></a><a href="https://t.me/way1ks"><span class="full">Telegram @way1ks</span><span class="short">Telegram</span></a><a href="https://www.linkedin.com/in/igor-kim-45a3b817a/">LinkedIn</a><a href="https://github.com/homeronkis">GitHub</a></p>
+      <p class="mine"><a href="#projects"><span data-ru="Мои проекты ↓">My projects ↓</span></a> <span class="names" data-ru="Front2Back, «Дежурный инженер», «Тыковка»">Front2Back, Duty Engineer, Tykovka</span></p>
+      <button class="btn try" id="try" type="button" aria-expanded="false" aria-controls="chat"><span data-ru="Попробовать чат: 10 000 сообщений">Try the chat: 10,000 messages</span><span aria-hidden="true">↓</span></button>
     </div>
-    <div class="live"><p data-ru="Мои проекты, можно открыть">My projects, live</p><div><a href="https://f2b.heiks.uk" target="_blank" rel="noopener"><img src="img/front2back.jpg" alt="" width="800" height="450"><span>Front2Back</span></a><a href="https://duty.heiks.uk" target="_blank" rel="noopener"><img src="img/duty.jpg" alt="" width="800" height="450"><span data-ru="«Дежурный инженер»">Duty Engineer</span></a><a href="https://kids.heiks.uk" target="_blank" rel="noopener"><img src="img/tykovka.jpg" alt="" width="800" height="450"><span data-ru="«Тыковка»">Tykovka</span></a></div></div>
+    <div class="win" id="chat"><div class="tb"><span data-ru="Демо: прокрутите или напишите">Demo: scroll it or write something</span></div><div id="feed" tabindex="0"><div></div></div><div class="stat"><b id="cnt"></b><button id="jump" type="button"></button></div><form class="say" id="say"><input id="txt" maxlength="300" autocomplete="off" aria-label="Message" placeholder="Message" data-ph="Сообщение"><button aria-label="Send">↑</button></form></div>
   </div>
-</div></header>
-<div class="wrap grid">
-<main>
-  <section><p class="lead" data-ru="Во фронтенде &lt;b&gt;8 лет&lt;/b&gt;, последние &lt;b&gt;4,5 года на React и TypeScript&lt;/b&gt;. Веду модуль чата в корпоративном клиенте с видеозвонками, в вебе и в Electron. До этого с нуля построил чат со сквозным шифрованием на Matrix и вёл на нём второго разработчика."><b>8 years</b> in frontend, the last <b>4.5 on React and TypeScript</b>. I own the chat module of a corporate communications client with video calls, on the web and in Electron. Before that I built an end-to-end encrypted Matrix chat from scratch and led a developer on it.</p></section>
-  <section><h2 data-ru="Опыт">Experience</h2><article><div class="jh"><h3><span data-ru="Senior Frontend-разработчик">Senior Frontend Engineer</span> · Redux Externals</h3><time data-ru="март 2022 – сейчас">Mar 2022 – present</time></div><p class="sub" data-ru="Корпоративный клиент для общения с видеозвонками, веб и Electron. Веду модуль чата. Удалённо, заказчик и продукт под NDA.">Corporate communications client with video calls, web and Electron. I own the chat module. Remote, client and product under NDA.</p><ul><li data-ru="&lt;b&gt;Длинные списки.&lt;/b&gt; Перевёл список тредов на TanStack Virtual: скачки прокрутки уменьшились с 440 px до менее 0,4 px на тестовых каналах до 5000 тредов. Лента держит 10k+ сообщений в треде."><b>Long lists.</b> Moved the thread list to TanStack Virtual: scroll jumps went from 440 px to under 0.4 px on test channels with up to 5,000 threads. The feed holds 10k+ messages per thread.</li><li data-ru="&lt;b&gt;Electron.&lt;/b&gt; Сделал отдельные окна чата: тред в своём окне, перетаскивание между мониторами, общее состояние во всех окнах через IPC."><b>Electron.</b> Built detached chat windows: a thread in its own window, dragging between monitors, state shared across all windows over IPC.</li><li data-ru="&lt;b&gt;Видеозвонки.&lt;/b&gt; Повысил устойчивость WebRTC-встреч в веб-приложении на iOS: микрофон возвращается после блокировки экрана, соединение восстанавливается после работы в фоне."><b>Video calls.</b> Made WebRTC meetings more resilient in the iOS web app: the microphone comes back after screen lock, the connection recovers after the app has been in the background.</li><li data-ru="&lt;b&gt;Нагрузка на сервер.&lt;/b&gt; Объединил отметки о прочтении: один запрос в секунду вместо одного на каждое сообщение."><b>Server load.</b> Batched read receipts: one request per second instead of one per message.</li><li data-ru="&lt;b&gt;Качество.&lt;/b&gt; Поддерживаю регрессионный набор около 4000 тестов Jest, проверяю изменения в Chromium, Firefox, Electron и на iOS."><b>Quality.</b> Maintain a regression suite of about 4,000 Jest tests and verify changes in Chromium, Firefox, Electron and on iOS.</li></ul><p class="stack">React, TypeScript, Redux Toolkit, Electron, WebSocket, WebRTC, TanStack Virtual, Jest, Playwright</p></article><article><div class="jh"><h3><span data-ru="Frontend-разработчик, лид по чату">Frontend Developer, Chat Lead</span> · Bastyon</h3><time data-ru="сент. 2020 – нояб. 2021">Sep 2020 – Nov 2021</time></div><p class="sub" data-ru="Чат-продукт на протоколе Matrix (ранее Pocketnet), работает на pocketnet.app. Удалённо.">Chat product on the Matrix protocol (formerly Pocketnet), live at pocketnet.app. Remote.</p><ul><li data-ru="Построил весь чат с нуля: полгода в одиночку, затем вёл одного разработчика на полной занятости.">Built the whole chat from scratch: six months alone, then led one full-time engineer.</li><li data-ru="Сквозное шифрование: верификация ключей Olm/Megolm, кросс-подпись устройств, шифрованные вложения.">End-to-end encryption: Olm/Megolm key verification, device cross-signing, encrypted attachments.</li><li data-ru="Личные и групповые чаты, треды ответов, админка групп, поиск контактов среди тысяч пользователей.">Direct and group chats, reply threads, group admin, contact search across thousands of users.</li></ul><p class="stack">Vue.js, Matrix JS SDK, Synapse, Olm/Megolm, Docker</p></article></section>
-  <section id="projects"><h2 data-ru="Мои проекты, можно открыть">My projects, live</h2><div class="cards"><article class="card"><a class="pic" href="https://f2b.heiks.uk" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="img/front2back.jpg" alt="" width="800" height="450" loading="lazy"></a><div><h3><a href="https://f2b.heiks.uk" target="_blank" rel="noopener"><span>Front2Back</span></a></h3><p class="url">f2b.heiks.uk</p><p data-ru="Учебная платформа, которая ведёт фронтендера в бэкенд. Сделал редактор кода с проверкой каждого решения тестами, 158 уроков и 74 задачи. Первая задача открывается без регистрации.">Learning platform that takes frontend developers into backend. I built a code editor that runs every solution against tests, 158 lessons and 74 tasks. The first task opens with no sign-up. In Russian.</p><p class=stack>React 19, FastAPI, PostgreSQL</p></div></article><article class="card"><a class="pic" href="https://duty.heiks.uk" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="img/duty.jpg" alt="" width="800" height="450" loading="lazy"></a><div><h3><a href="https://duty.heiks.uk" target="_blank" rel="noopener"><span data-ru="«Дежурный инженер»">Duty Engineer</span></a></h3><p class="url">duty.heiks.uk</p><p data-ru="Браузерный симулятор ночной смены бэкенд-инженера: база падает, нужно удержать сервис. Живая схема серверов и нагрузки на PixiJS, код игрока на Go и Python запускается в браузере.">Browser simulator of a backend on-call night: the database goes down and you keep the service alive. Live diagram of servers and load on PixiJS, the player's Go and Python code runs in the browser. In Russian.</p><p class=stack>TypeScript, PixiJS</p></div></article><article class="card"><a class="pic" href="https://kids.heiks.uk" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="img/tykovka.jpg" alt="" width="800" height="450" loading="lazy"></a><div><h3><a href="https://kids.heiks.uk" target="_blank" rel="noopener"><span data-ru="«Тыковка»">Tykovka</span></a></h3><p class="url">kids.heiks.uk</p><p data-ru="Офлайн-приложение (PWA) для малышей: 60+ мини-игр, без рекламы и регистрации. Автотесты проходят игры до конца.">Offline-first PWA for toddlers: 60+ mini games, no ads, no sign-up. Automated tests play the games through to the end. In Russian.</p></div></article></div><p class="more" data-ru="&lt;b&gt;Heiks&lt;/b&gt;, свой проект: MCP-сервер на 32 инструмента для ИИ-агентов, 46 подключаемых приложений, 1000+ бэкенд-тестов, e2e на Playwright."><b>Heiks</b>, my own project: an MCP server that gives AI agents 32 tools, 46 pluggable apps, 1,000+ backend tests, Playwright e2e.</p></section>
-  <section><h2 data-ru="Ранний опыт">Earlier roles</h2><p class="sub" data-ru="AZARA и NEO DOC шли параллельно с Bastyon.">AZARA and NEO DOC ran alongside Bastyon.</p><ul class="early"><li><div class="jh"><b>NEO DOC</b><time>2021</time></div><p><span data-ru="Frontend-инженер, техлид MVP">Frontend Engineer, MVP tech lead</span>. <span data-ru="Сервис бронирования: календарь свободных слотов, формы заказа. Vue.">Booking service: availability calendar, order forms. Vue.</span></p></li><li><div class="jh"><b>AZARA</b><time>2020 – 2021</time></div><p><span data-ru="Frontend-разработчик">Frontend Developer</span>. <span data-ru="Криптобиржа со стаканом в реальном времени по WebSocket. Vue, Nuxt.">Crypto exchange with a real-time order book over WebSocket. Vue, Nuxt.</span></p></li><li><div class="jh"><b>BoxExchanger</b><time>2019 – 2020</time></div><p><span data-ru="Единственный фронтенд-разработчик">Sole frontend developer</span>. <span data-ru="Обменный сервис с нуля: маркетинговый сайт, торговое демо, админ-панель. Vue, Nuxt.">Exchange service from scratch: marketing site, trading demo, admin panel. Vue, Nuxt.</span></p></li><li><div class="jh"><b>OptDyn / Subutai</b><time>2018 – 2019</time></div><p><span data-ru="Frontend-разработчик">Frontend Developer</span>. <span data-ru="P2P-облако: интерфейсы маркетплейса и бэкапов контейнеров, PGP-ключи в браузерном расширении, 3D-глобус сети на Three.js. AngularJS.">P2P cloud platform: marketplace and container backup UIs, PGP keys in a browser extension, 3D network globe in Three.js. AngularJS.</span></p></li></ul></section>
+</header>
+<main class="w">
+<section><h2 data-ru="Опыт">Experience</h2><article class="row job"><div class="co"><h3>Redux Externals</h3><time data-ru="март 2022 – сейчас">Mar 2022 – present</time></div><div><h4 data-ru="Senior Frontend-разработчик">Senior Frontend Engineer</h4><p class="sub" data-ru="Корпоративный клиент для общения с видеозвонками, веб и Electron. Веду модуль чата. Удалённо, заказчик и продукт под NDA.">Corporate communications client with video calls, web and Electron. I own the chat module. Remote, client and product under NDA.</p><ul class="pts"><li data-ru="&lt;i&gt;Длинные списки.&lt;/i&gt; Перевёл список тредов на TanStack Virtual: скачки прокрутки уменьшились &lt;b&gt;с 440 px до менее 0,4 px&lt;/b&gt; на тестовых каналах до 5000 тредов. Лента держит 10k+ сообщений в треде."><i>Long lists.</i> Moved the thread list to TanStack Virtual: scroll jumps went <b>from 440 px to under 0.4 px</b> on test channels with up to 5,000 threads. The feed holds 10k+ messages per thread.</li><li data-ru="&lt;i&gt;Electron.&lt;/i&gt; Сделал отдельные окна чата: тред в своём окне, перетаскивание между мониторами, &lt;b&gt;общее состояние во всех окнах&lt;/b&gt; через IPC."><i>Electron.</i> Built detached chat windows: a thread in its own window, dragging between monitors, <b>state shared across all windows</b> over IPC.</li><li data-ru="&lt;i&gt;Видеозвонки.&lt;/i&gt; Повысил устойчивость WebRTC-встреч в веб-приложении на iOS: &lt;b&gt;микрофон возвращается после блокировки экрана&lt;/b&gt;, соединение восстанавливается после работы в фоне."><i>Video calls.</i> Made WebRTC meetings more resilient in the iOS web app: <b>the microphone comes back after screen lock</b>, the connection recovers after the app has been in the background.</li><li data-ru="&lt;i&gt;Нагрузка на сервер.&lt;/i&gt; Объединил отметки о прочтении: &lt;b&gt;один запрос в секунду вместо одного на каждое сообщение&lt;/b&gt;."><i>Server load.</i> Batched read receipts: <b>one request per second instead of one per message</b>.</li><li data-ru="&lt;i&gt;Качество.&lt;/i&gt; Поддерживаю регрессионный набор &lt;b&gt;около 4000 тестов Jest&lt;/b&gt;, проверяю изменения в Chromium, Firefox, Electron и на iOS."><i>Quality.</i> Maintain a regression suite of <b>about 4,000 Jest tests</b> and verify changes in Chromium, Firefox, Electron and on iOS.</li></ul><p class="st">React, TypeScript, Redux Toolkit, Electron, WebSocket, WebRTC, TanStack Virtual, Jest, Playwright</p><div class="demo"><div class="say1"><h4 data-ru="Список держит место">The list holds its place</h4><p class="cap" data-ru="Сверху подгружается история. Обычный список уезжает вниз, второй остаётся там, где вы читали.">Older messages load above. The usual list slides down, the other one stays where you were reading.</p><button class="act" id="load" type="button" data-ru="Показать ещё раз">Show again</button></div><div class="two"><div><span data-ru="Обычный">Usual list</span><div class="fw"><div class="fd" id="fa" aria-hidden="true"></div></div><output id="ra"></output></div><div><span data-ru="Держит место">Holds its place</span><div class="fw"><div class="fd" id="fb" aria-hidden="true"></div></div><output class="good" id="rb"></output></div></div></div></div></article><article class="row job"><div class="co"><h3>Bastyon</h3><time data-ru="сент. 2020 – нояб. 2021">Sep 2020 – Nov 2021</time></div><div><h4 data-ru="Frontend-разработчик, лид по чату">Frontend Developer, Chat Lead</h4><p class="sub" data-ru="Чат-продукт на протоколе Matrix (ранее Pocketnet), работает на pocketnet.app. Удалённо.">Chat product on the Matrix protocol (formerly Pocketnet), live at pocketnet.app. Remote.</p><ul class="pts"><li data-ru="&lt;b&gt;Построил весь чат с нуля&lt;/b&gt;: полгода в одиночку, затем вёл одного разработчика на полной занятости."><b>Built the whole chat from scratch</b>: six months alone, then led one full-time engineer.</li><li data-ru="&lt;i&gt;Сквозное шифрование:&lt;/i&gt; верификация ключей Olm/Megolm, кросс-подпись устройств, шифрованные вложения."><i>End-to-end encryption:</i> Olm/Megolm key verification, device cross-signing, encrypted attachments.</li><li data-ru="Личные и групповые чаты, треды ответов, админка групп, поиск контактов среди тысяч пользователей.">Direct and group chats, reply threads, group admin, contact search across thousands of users.</li></ul><p class="st">Vue.js, Matrix JS SDK, Synapse, Olm/Megolm, Docker</p></div></article></section>
+<section id="projects"><h2 data-ru="Мои проекты">My projects</h2><div class="cards"><article class="card"><a href="https://f2b.heiks.uk" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="img/front2back.jpg" alt="" width="800" height="450" loading="lazy"></a><h3><a href="https://f2b.heiks.uk" target="_blank" rel="noopener"><span>Front2Back</span></a></h3><p data-ru="Учебная платформа, которая ведёт фронтендера в бэкенд. Сделал редактор кода с проверкой каждого решения тестами, 158 уроков и 74 задачи. Первая задача открывается без регистрации.">Learning platform that takes frontend developers into backend. I built a code editor that runs every solution against tests, 158 lessons and 74 tasks. The first task opens with no sign-up. In Russian.</p><p class=st>React 19, FastAPI, PostgreSQL</p></article><article class="card"><a href="https://duty.heiks.uk" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="img/duty.jpg" alt="" width="800" height="450" loading="lazy"></a><h3><a href="https://duty.heiks.uk" target="_blank" rel="noopener"><span data-ru="«Дежурный инженер»">Duty Engineer</span></a></h3><p data-ru="Браузерный симулятор ночной смены бэкенд-инженера: база падает, нужно удержать сервис. Живая схема серверов и нагрузки на PixiJS, код игрока на Go и Python запускается в браузере.">Browser simulator of a backend on-call night: the database goes down and you keep the service alive. Live diagram of servers and load on PixiJS, the player's Go and Python code runs in the browser. In Russian.</p><p class=st>TypeScript, PixiJS</p></article><article class="card"><a href="https://kids.heiks.uk" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="img/tykovka.jpg" alt="" width="800" height="450" loading="lazy"></a><h3><a href="https://kids.heiks.uk" target="_blank" rel="noopener"><span data-ru="«Тыковка»">Tykovka</span></a></h3><p data-ru="Офлайн-приложение (PWA) для малышей: 60+ мини-игр, без рекламы и регистрации. Автотесты проходят игры до конца.">Offline-first PWA for toddlers: 60+ mini games, no ads, no sign-up. Automated tests play the games through to the end. In Russian.</p></article></div><p class="more" data-ru="&lt;b&gt;Heiks&lt;/b&gt;, свой проект: MCP-сервер на 32 инструмента для ИИ-агентов, 46 подключаемых приложений, 1000+ бэкенд-тестов, e2e на Playwright."><b>Heiks</b>, my own project: an MCP server that gives AI agents 32 tools, 46 pluggable apps, 1,000+ backend tests, Playwright e2e.</p></section>
+<section><h2 data-ru="Ранний опыт">Earlier roles</h2><p class="sub par" data-ru="AZARA и NEO DOC шли параллельно с Bastyon.">AZARA and NEO DOC ran alongside Bastyon.</p><ul class="old"><li class="row"><div class="co"><h3>NEO DOC</h3><time>2021</time></div><p><span data-ru="Frontend-инженер, техлид MVP">Frontend Engineer, MVP tech lead</span>. <span data-ru="Сервис бронирования: календарь свободных слотов, формы заказа. Vue.">Booking service: availability calendar, order forms. Vue.</span></p></li><li class="row"><div class="co"><h3>AZARA</h3><time>2020 – 2021</time></div><p><span data-ru="Frontend-разработчик">Frontend Developer</span>. <span data-ru="Криптобиржа со стаканом в реальном времени по WebSocket. Vue, Nuxt.">Crypto exchange with a real-time order book over WebSocket. Vue, Nuxt.</span></p></li><li class="row"><div class="co"><h3>BoxExchanger</h3><time>2019 – 2020</time></div><p><span data-ru="Единственный фронтенд-разработчик">Sole frontend developer</span>. <span data-ru="Обменный сервис с нуля: маркетинговый сайт, торговое демо, админ-панель. Vue, Nuxt.">Exchange service from scratch: marketing site, trading demo, admin panel. Vue, Nuxt.</span></p></li><li class="row"><div class="co"><h3>OptDyn / Subutai</h3><time>2018 – 2019</time></div><p><span data-ru="Frontend-разработчик">Frontend Developer</span>. <span data-ru="P2P-облако: интерфейсы маркетплейса и бэкапов контейнеров, PGP-ключи в браузерном расширении, 3D-глобус сети на Three.js. AngularJS.">P2P cloud platform: marketplace and container backup UIs, PGP keys in a browser extension, 3D network globe in Three.js. AngularJS.</span></p></li></ul></section>
+<section><h2 data-ru="Навыки">Skills</h2><dl><div class="row"><dt data-ru="Основное">Core</dt><dd>React, TypeScript, Redux Toolkit, Electron, WebRTC, WebSocket</dd></div><div class="row"><dt data-ru="Чат и длинные списки">Chat and long lists</dt><dd data-ru="TanStack Virtual, react-window, Matrix JS SDK, сквозное шифрование">TanStack Virtual, react-window, Matrix JS SDK, E2E encryption</dd></div><div class="row"><dt data-ru="Тесты и сборка">Testing and build</dt><dd>Jest, Playwright, Vitest, Vite, Webpack</dd></div><div class="row"><dt data-ru="В своих проектах">In my own projects</dt><dd>TanStack Query, FastAPI, PostgreSQL, Node.js, PixiJS, PWA, MCP</dd></div><div class="row"><dt data-ru="Раньше">Earlier</dt><dd>Vue, Nuxt, AngularJS, Three.js</dd></div><div class="row"><dt data-ru="ИИ-инструменты">AI tools</dt><dd data-ru="Claude Code в ежедневной работе: сгенерированный код проверяю сам и покрываю тестами">Claude Code in daily work: I review the generated code myself and cover it with tests</dd></div></dl></section>
+<section><h2 data-ru="Языки и образование">Languages and education</h2><dl><div class="row"><dt data-ru="Языки">Languages</dt><dd data-ru="Русский, родной. Английский, B1.">Russian, native. English, B1.</dd></div><div class="row"><dt data-ru="Образование">Education</dt><dd data-ru="Политехнический колледж, Международный университет Кыргызстана. Специалист-разработчик, компьютерная инженерия, 2015 – 2017">Polytechnic College, International University of Kyrgyzstan. Developer specialist, Computer Engineering, 2015 – 2017</dd></div><div class="row ru-only"><dt>Гражданство</dt><dd>Кыргызстан (ЕАЭС): патент и разрешение на работу в РФ не нужны</dd></div></dl></section>
 </main>
-<aside>
-  <section><h2 data-ru="Навыки">Skills</h2><dl><dt><span data-ru="Основное">Core</span></dt><dd><span>React, TypeScript, Redux Toolkit, Electron, WebRTC, WebSocket</span></dd><dt><span data-ru="Чат и длинные списки">Chat and long lists</span></dt><dd><span data-ru="TanStack Virtual, react-window, Matrix JS SDK, сквозное шифрование">TanStack Virtual, react-window, Matrix JS SDK, E2E encryption</span></dd><dt><span data-ru="Тесты и сборка">Testing and build</span></dt><dd><span>Jest, Playwright, Vitest, Vite, Webpack</span></dd><dt><span data-ru="В своих проектах">In my own projects</span></dt><dd><span>TanStack Query, FastAPI, PostgreSQL, Node.js, PixiJS, PWA, MCP</span></dd><dt><span data-ru="Раньше">Earlier</span></dt><dd><span>Vue, Nuxt, AngularJS, Three.js</span></dd><dt><span data-ru="ИИ-инструменты">AI tools</span></dt><dd><span data-ru="Claude Code в ежедневной работе: сгенерированный код проверяю сам и покрываю тестами">Claude Code in daily work: I review the generated code myself and cover it with tests</span></dd></dl></section>
-  <section><h2 data-ru="Языки">Languages</h2><p><b data-ru="Русский">Russian</b>, <span data-ru="родной">native</span></p><p><b data-ru="Английский">English</b>, <span data-ru="B1, средний">B1, intermediate</span></p></section>
-  <section><h2 data-ru="Образование">Education</h2><p data-ru="Политехнический колледж, Международный университет Кыргызстана. Специалист-разработчик, компьютерная инженерия, 2015 – 2017">Polytechnic College, International University of Kyrgyzstan. Developer specialist, Computer Engineering, 2015 – 2017</p></section>
-  <section class="ru-only"><h2 data-ru="Работа в РФ">Work permit</h2><p>Гражданство Кыргызстана (ЕАЭС): патент и разрешение на работу в РФ не нужны</p></section>
-</aside>
-</div>
+<footer class="w"><p class="links"><a href="mailto:homeronkis@gmail.com"><span class="full">homeronkis@gmail.com</span><span class="short" data-ru="Почта">Email</span></a><a href="https://t.me/way1ks"><span class="full">Telegram @way1ks</span><span class="short">Telegram</span></a><a href="https://www.linkedin.com/in/igor-kim-45a3b817a/">LinkedIn</a><a href="https://github.com/homeronkis">GitHub</a></p></footer>
 <script>
 {
-  const root = document.documentElement, $ = id => document.getElementById(id), preview = false;
-  const nodes = document.querySelectorAll('[data-ru]');
-  nodes.forEach(el => { el.dataset.en = el.innerHTML; });
-  const names = { en: ['Dark theme', 'Light theme'], ru: ['Тёмная тема', 'Светлая тема'] };
-  const paintTheme = () => { $('themeBtn').textContent = names[root.lang][root.dataset.theme === 'dark' ? 1 : 0]; };
-  const setLang = l => {
-    nodes.forEach(el => { el.innerHTML = el.dataset[l]; });
-    root.lang = l;
-    $('langBtn').textContent = l === 'ru' ? 'English' : 'Русский';
-    if (!preview) $('pdf').href = 'igor-kim-cv-' + l + '.pdf';
-    paintTheme();
-  };
-  $('langBtn').onclick = () => setLang(root.lang === 'ru' ? 'en' : 'ru');
-  $('themeBtn').onclick = () => { root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark'; paintTheme(); };
-  if (preview) $('pdf').onclick = () => { $('pdf').textContent = 'PDF заработает на сайте'; };
-  setLang(preview || new URLSearchParams(location.search).get('lang') === 'ru' ? 'ru' : 'en');
+const root = document.documentElement, $ = s => document.querySelector(s), preview = false;
+const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const L = {
+ en: { who: ['Anna', 'Tim', 'Lena', 'Dan'], me: 'You', inDom: '# drawn', total: 'messages', first: 'To the first', last: 'To the latest',
+  msg: ['Morning!', 'Build is green.', 'Can someone look at the call on iOS?', 'Yes, on it.', 'The list used to jump when older messages loaded above. Now it stays where you were reading.', 'Release at six?', 'Works for me.', 'I opened the thread in a separate window, much easier on two monitors.', 'Who is on the call?', 'Three of us, join in.', 'Pushed the fix, please check in Firefox too.', 'Checked. Same in Electron.', 'How many unread do you have?', 'Zero, finally.', 'Tests passed.', 'Then let us ship it.', 'Try scrolling this chat fast. Only the rows you can see exist in the page.', 'Nice.', 'Lunch?', 'In ten minutes.'],
+  read: 'You are here', shift: 'moved by', theme: ['Dark', 'Light'], other: 'RU', pdf: 'PDF works on the site' },
+ ru: { who: ['Аня', 'Тимур', 'Лена', 'Данил'], me: 'Вы', inDom: 'отрисовано #', total: 'сообщений', first: 'К первому', last: 'К последнему',
+  msg: ['Доброе утро!', 'Сборка зелёная.', 'Кто посмотрит звонок на iOS?', 'Я, уже смотрю.', 'Раньше лента прыгала, когда сверху подгружалась история. Теперь стоит там, где читаешь.', 'Релиз в шесть?', 'Мне подходит.', 'Открыл тред в отдельном окне, на двух мониторах так удобнее.', 'Кто сейчас на звонке?', 'Нас трое, заходи.', 'Залил правку, проверьте ещё в Firefox.', 'Проверил. В Electron то же самое.', 'Сколько у тебя непрочитанных?', 'Ноль, наконец-то.', 'Тесты прошли.', 'Тогда выпускаем.', 'Прокрутите этот чат быстро. На странице есть только те строки, которые видны.', 'Красиво.', 'Обед?', 'Через десять минут.'],
+  read: 'Вы здесь', shift: 'сдвиг', theme: ['Тёмная', 'Светлая'], other: 'EN', pdf: 'PDF работает на сайте' } };
+let t = L.en;
+const num = n => n.toLocaleString(root.lang === 'ru' ? 'ru-RU' : 'en-US');
+const mk = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+// run something only while it is on screen
+const seen = (el, on, off) => new IntersectionObserver(a => a[a.length - 1].isIntersecting ? on() : off && off(), { rootMargin: '40px' }).observe(el);
+const every = (el, ms, fn) => { let id = 0; if (calm) return; seen(el, () => { clearInterval(id); id = setInterval(() => document.hidden || fn(), ms); }, () => clearInterval(id)); };
+
+/* 1. chat: 10,000 messages of different height, only the visible rows exist */
+const N = 10000, feed = $('#feed'), rail = feed.firstElementChild, live = new Map(), extra = [];
+let hs = [], top_ = [0], pend = 0;
+const pick = i => (Math.imul(i + 7, 2654435761) >>> 0);
+const at = i => i < N ? { who: i % 6 === 3 ? -1 : (pick(i) >>> 3) % 4, text: t.msg[(pick(i) >>> 9) % t.msg.length] } : extra[i - N];
+const fill = (el, i) => { const m = at(i), me = m.who < 0; el.className = me ? 'm me' : 'm'; el.replaceChildren(mk('p')); el.firstChild.append(mk('small', '', (me ? t.me : t.who[m.who]) + ' · ' + num(i + 1)), m.text); };
+const measure = i => { const el = mk('div'); el.style.visibility = 'hidden'; fill(el, i); rail.append(el); const h = el.offsetHeight; el.remove(); return h; };
+const layout = () => {
+  if (!feed.offsetWidth) return; // folded on a phone
+  const known = new Map(); top_ = [0];
+  for (let i = 0; i < N + extra.length; i++) {
+    const k = i < N ? (pick(i) >>> 9) % t.msg.length : 'x' + i;
+    if (!known.has(k)) known.set(k, measure(i));
+    top_.push(top_[i] + known.get(k));
+  }
+  live.forEach(e => e.remove()); live.clear();
+  rail.style.height = top_[top_.length - 1] + 'px';
+};
+const find = y => { let a = 0, b = top_.length - 2; while (a < b) { const m = (a + b + 1) >> 1; top_[m] <= y ? a = m : b = m - 1; } return a; };
+const draw = () => {
+  pend = 0;
+  const y = feed.scrollTop, a = Math.max(0, find(y) - 3), b = Math.min(top_.length - 2, find(y + feed.clientHeight) + 3), free = [];
+  live.forEach((e, i) => { if (i < a || i > b) { live.delete(i); free.push(e); } });
+  for (let i = a; i <= b; i++) if (!live.has(i)) {
+    const e = free.pop() || rail.appendChild(mk('div'));
+    fill(e, i); e.style.transform = `translateY(${top_[i]}px)`; live.set(i, e);
+  }
+  free.forEach(e => e.remove());
+  $('#cnt').textContent = `${num(top_.length - 1)} ${t.total}, ${t.inDom.replace('#', live.size)}`;
+  $('#jump').textContent = y < 4 ? t.last : t.first;
+};
+const atEnd = () => feed.scrollTop + feed.clientHeight > feed.scrollHeight - 60;
+const toEnd = () => { if (!feed.offsetWidth) return; feed.scrollTop = feed.scrollHeight; draw(); };
+const push = m => { const stay = atEnd() || m.who < 0; extra.push(m); const i = N + extra.length - 1; top_.push(top_[i] + measure(i)); rail.style.height = top_[i + 1] + 'px'; stay ? toEnd() : draw(); };
+feed.addEventListener('scroll', () => { pend ||= requestAnimationFrame(draw); }, { passive: true });
+$('#jump').onclick = () => { if (feed.scrollTop < 4) toEnd(); else { feed.scrollTop = 0; draw(); } };
+$('#try').onclick = e => { const o = $('#chat').classList.toggle('open'); e.currentTarget.setAttribute('aria-expanded', o); if (o) { layout(); toEnd(); } };
+$('#say').onsubmit = e => { e.preventDefault(); const f = $('#txt'), v = f.value.trim().slice(0, 300); if (v) { push({ who: -1, text: v }); f.value = ''; } };
+every($('#chat'), 3200, () => { if (extra.length < 300 && atEnd()) push({ who: extra.length % 4, text: t.msg[(extra.length * 7 + 3) % t.msg.length] }); });
+
+/* 2. history loads above: with and without holding the place */
+const fd = [$('#fa'), $('#fb')], res = [$('#ra'), $('#rb')]; let step = 0;
+const bars = h => { const d = mk('div'); d.style.height = h + 'px'; return d; };
+const resetFeeds = () => fd.forEach(f => { f.replaceChildren(...[52, 38, 70, 44, 60].map(bars), mk('div', 'mk', t.read), ...[48, 66, 40, 72, 52, 60].map(bars)); f.scrollTop = f.querySelector('.mk').offsetTop - f.offsetTop - 34; });
+const loadAbove = () => {
+  const add = [28 + Math.random() * 12 | 0, 24 + Math.random() * 12 | 0];
+  fd.forEach((f, k) => {
+    const m = f.querySelector('.mk'), was = m.getBoundingClientRect().top, h = f.scrollHeight;
+    f.prepend(...add.map(bars));
+    if (k) f.scrollTop += f.scrollHeight - h;
+    res[k].textContent = `${t.shift} ${Math.round(m.getBoundingClientRect().top - was)} px`;
+  });
+};
+// back to the start, a short pause, then the history loads; the last result stays on screen
+const replay = () => { resetFeeds(); clearTimeout(step); step = setTimeout(loadAbove, 900); };
+$('#load').onclick = replay;
+every(fd[0], 5000, replay);
+
+/* language and theme */
+const nodes = document.querySelectorAll('[data-ru]'); nodes.forEach(e => { e.dataset.en = e.innerHTML; });
+const paintTheme = () => { $('#themeBtn').textContent = t.theme[root.dataset.theme === 'dark' ? 1 : 0]; };
+const setLang = l => {
+  root.lang = l; t = L[l]; nodes.forEach(e => { e.innerHTML = e.dataset[l]; });
+  document.querySelectorAll('[data-ph]').forEach(e => { e.dataset.pe ??= e.placeholder; e.placeholder = l === 'ru' ? e.dataset.ph : e.dataset.pe; });
+  $('#langBtn').textContent = t.other; if (!preview) $('#pdf').href = `igor-kim-cv-${l}.pdf`;
+  layout(); toEnd(); clearTimeout(step); resetFeeds(); loadAbove(); paintTheme();
+};
+$('#langBtn').onclick = () => setLang(root.lang === 'ru' ? 'en' : 'ru');
+$('#themeBtn').onclick = () => { root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark'; paintTheme(); };
+if (preview) { $('#pdf').onclick = () => { $('#pdf').textContent = t.pdf; }; new MutationObserver(paintTheme).observe(root, { attributes: true, attributeFilter: ['data-theme'] }); }
+setLang(preview || new URLSearchParams(location.search).get('lang') === 'ru' ? 'ru' : 'en');
+let wide = innerWidth; addEventListener('resize', () => { if (innerWidth === wide) return; wide = innerWidth; layout(); toEnd(); });
+document.fonts?.ready.then(() => { layout(); toEnd(); });
 }
 </script>
 </body>
